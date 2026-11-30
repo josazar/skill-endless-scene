@@ -22,11 +22,16 @@ look itself is still judged in the live preview.
 | [sprites](subskills/sprites/SUBSKILL.md) | 2.5D cut-out characters, trees and props from generated images, keyed and laid out by script | method verified; scripts checked offline |
 | [speed-fx](subskills/speed-fx/SUBSKILL.md) | speed lines, camera push, rush pose and cuts, film grain | method verified; scripts checked offline |
 
-| ![A felt cyclist with a lantern riding an endless knitted path toward a glowing windmill at night, speed lines at the rush](examples/ride-windmill.jpg) | **An endless ride.** A cut-out rider made of sprites pedals down a treadmill path. The knitted banks recycle under the fog, the windmill stays put, and speed lines come in with every rush. The demo the ride, sprites, horizon and speed-fx sub-skills were drawn from, captured in the live preview. |
-|---|---|
-
-**Try it:** "Build an endless ride: a cyclist on a winding path through soft hills toward a windmill at dusk,
-chase camera, and make it feel fast."
+<table>
+<tr>
+<td width="50%"><img src="examples/gt-boulevard-bend.jpg" alt="A brushed-steel GT taking a bend on an endless boulevard past glass greenhouses and amber billboards, with speed lines and grain"></td>
+<td><b>An endless boulevard.</b> A procedural GT takes the bends of a garden metropolis. The road sections recycle out of sight, the greenhouses and billboards sweep past, the towers barely move, and speed lines build with the speed. The demo the road sub-skill was drawn from, with the car of the vehicle sub-skill, captured in the live preview.<br><br><b>Prompt:</b> <i>"Build an endless boulevard through a sunlit garden metropolis: a low retro-futurist GT in brushed steel with a full-width red light bar, seen from a low chase camera behind it and to the left, the car on the right of the frame and the road vanishing on the left. Gentle S-bends, glass greenhouses on terraces, amber billboards, bollards and lane markings at the verge, towers and skybridges far away in the haze. Add speed lines and a slow camera push, and make it feel fast."</i></td>
+</tr>
+<tr>
+<td width="50%"><img src="examples/ride-windmill.jpg" alt="A felt cyclist with a lantern riding an endless knitted path toward a glowing windmill at night, speed lines at the rush"></td>
+<td><b>An endless ride.</b> A cut-out rider made of sprites pedals down a treadmill path. The knitted banks recycle under the fog, the windmill stays put, and speed lines come in with every rush. The demo the ride, sprites, horizon and speed-fx sub-skills were drawn from, captured in the live preview.<br><br><b>Prompt:</b> <i>"Build an endless ride: a cyclist on a winding path through soft hills toward a windmill at dusk, chase camera, and make it feel fast."</i></td>
+</tr>
+</table>
 
 ## Install
 
