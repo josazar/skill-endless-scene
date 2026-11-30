@@ -1,4 +1,4 @@
-<!-- sub-skill of spline-endless-scene: read ../../SKILL.md first (shared rules, build order) -->
+<!-- sub-skill of endless-scene: read ../../SKILL.md first (shared rules, build order) -->
 # Sub-skill: horizon (far layers as textured cards)
 
 **Use for**: a skyline, mountains, a sky texture, a moon, any layer too far to show its own depth while the camera

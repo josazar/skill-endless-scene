@@ -1,5 +1,5 @@
 ---
-name: spline-endless-scene
+name: endless-scene
 description: Endless cinematic travel scenes in Spline 3D through the Spline MCP, built from code and sprites - an infinite road under a procedural car, an endless ride along a path through hills, a chase camera on a rider, with layered parallax, a painted horizon card, 2.5D cut-out sprites and speed effects (speed lines, streaks, camera push, grain). Use whenever the user wants an infinite or looping road, highway, path or track, a treadmill world, a driving, riding, running or flying shot that never ends, a "feeling of speed", a vehicle or character showcase in motion, or reports the typical defects - a seam or pop when a section recycles, the world's edge or a card's edge showing, a backdrop that slides or looks stuck on, everything moving at the same speed, a flat sprite, scenery that does not scroll, ghosting when things move.
 ---
 
@@ -25,7 +25,7 @@ Read only the ones the scene needs. Each one is a `SUBSKILL.md` in `subskills/<n
 | [ride](subskills/ride/SUBSKILL.md) | a treadmill landscape: road strip, side banks, dressing parented to scrolling pieces, a speed table | a rider, a runner, a path through hills or a meadow, any non-street world |
 | [horizon](subskills/horizon/SUBSKILL.md) | far layers: a panorama or sky texture on a card, a landmark, fog that ends in the card's colour | anything far: skyline, mountains, sky, moon |
 | [sprites](subskills/sprites/SUBSKILL.md) | 2.5D cut-outs from generated images: keyed sheets, atlases, frame loops, puppet rigs, turned views | a character, trees or props as images instead of meshes |
-| [speed-fx](subskills/speed-fx/SUBSKILL.md) | speed lines, near-prop streaks, speed particles, camera push, cuts, shake, film grain | the user asks for more speed, energy, a cinematic feel |
+| [speed-fx](subskills/speed-fx/SUBSKILL.md) | speed lines, near-prop streaks, speed particles, camera push, cuts, shake, film grain, tail-light flare | the user asks for more speed, energy, a cinematic feel |
 
 Shared depth: [references/hero.md](references/hero.md) (where the hero comes from: sprites, generated images or 3D,
 a rigged model, code; prompts; Spline's generators), [references/layers.md](references/layers.md) (planning the three speeds),

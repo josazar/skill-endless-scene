@@ -1,4 +1,4 @@
-# Turn an empty Spline scene into an endless cinematic ride
+# Turn an empty 3D scene into an endless cinematic ride
 
 A 3D design and 3D animation skill for Claude Code, Codex and Gemini CLI (any agent that reads `SKILL.md`), with
 the Spline MCP connected.
@@ -38,6 +38,6 @@ npx skills add josazar/skill-endless-scene
 Or copy this folder into your agent's skills folder: `~/.claude/skills/` (Claude Code), `~/.codex/skills/` (Codex),
 `~/.gemini/skills/` (Gemini CLI). Then connect the Spline MCP and open a Spline 3D file. The checks need Node.js 18+.
 
-[How it works](SKILL.md) · [Open Spline](https://spline.design/?utm_source=github&utm_medium=readme&utm_campaign=spline-endless-scene)
+[How it works](SKILL.md) · [Open Spline](https://spline.design/?utm_source=github&utm_medium=readme&utm_campaign=endless-scene)
 
 MIT licensed. See [LICENSE](LICENSE).

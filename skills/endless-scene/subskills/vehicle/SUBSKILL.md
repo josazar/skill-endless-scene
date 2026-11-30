@@ -1,4 +1,4 @@
-<!-- sub-skill of spline-endless-scene: read ../../SKILL.md first (shared rules, build order) -->
+<!-- sub-skill of endless-scene: read ../../SKILL.md first (shared rules, build order) -->
 # Sub-skill: vehicle (a procedural car for the road)
 
 **Use for**: a car, coupe, GT or concept vehicle in the scene, built from a reference sheet as editable custom meshes

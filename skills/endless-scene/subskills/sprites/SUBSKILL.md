@@ -1,4 +1,4 @@
-<!-- sub-skill of spline-endless-scene: read ../../SKILL.md first (shared rules, build order) -->
+<!-- sub-skill of endless-scene: read ../../SKILL.md first (shared rules, build order) -->
 # Sub-skill: sprites (2.5D cut-outs from generated images)
 
 **Use for**: a character, a rider, trees, props or a moon as flat images in a 3D scene, a "paper theatre" or

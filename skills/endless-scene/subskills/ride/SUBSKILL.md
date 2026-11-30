@@ -1,4 +1,4 @@
-<!-- sub-skill of spline-endless-scene: read ../../SKILL.md first (shared rules, build order) -->
+<!-- sub-skill of endless-scene: read ../../SKILL.md first (shared rules, build order) -->
 # Sub-skill: ride (a treadmill landscape under a rider)
 
 **Use for**: a rider, cyclist, runner or animal travelling along a path through hills, a meadow, a valley, any world

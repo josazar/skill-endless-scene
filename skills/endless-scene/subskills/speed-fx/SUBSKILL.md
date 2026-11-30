@@ -1,4 +1,4 @@
-<!-- sub-skill of spline-endless-scene: read ../../SKILL.md first (shared rules, build order) -->
+<!-- sub-skill of endless-scene: read ../../SKILL.md first (shared rules, build order) -->
 # Sub-skill: speed-fx (the cinematic feeling of speed)
 
 **Use for**: "more speed", "make it feel fast", a cinematic or racing-game feel, motion blur, speed lines, a camera
@@ -34,6 +34,7 @@ shadows, tufts at the verge: rule 5 of the main skill). Effects amplify it; they
 | Speed particles | a few hundred quads wrapped in the vertex shader, one depth per quad so it stays whole | ~320 quads |
 | Cuts | swing between shots with an ease, a small zoom punch at mid-swing, a decaying shake, a burst of speed lines; fast cuts only at high speed | 0.45 s swing, shake e^-6t, burst e^-3.5t |
 | Film grain | a second screen plane: grain and a soft vignette, redrawn at the sprites' frame rate | grain cells >= 2 px |
+| Tail-light flare | the lamp, its halo and a flare quad in the lamp's plane (elliptic core, soft halo, thin anamorphic streak) brighten with acceleration and fully under braking, through one damped uniform | full at ~6 m/s2, idle 20 %, response 7 /s |
 
 The streak and the particles belong in the material of the props they move (they are not in the document part):
 add the stretch to that material's `positionNode` through `placed()`, and keep the shadow in the original shape.
@@ -41,19 +42,31 @@ add the stretch to that material's `positionNode` through `placed()`, and keep t
 ## Rules
 
 1. **Screen planes are never culled**: a big plane at the origin, moved onto the screen in the vertex stage; it can
-   lay a translucent layer but cannot read the frame.
+   lay a translucent layer but cannot read the frame. Measured: `viewportSharedTexture` in a custom material stops
+   the renderer at once (`currentPass.end is not a function`, frozen canvas), and custom blend factors
+   (`CustomBlending`, such as a DstColor multiply) are ignored: the quad's colour is written opaque. Use normal alpha
+   blending.
 2. **Temporal AA eats fine patterns**: anything finer than ~2 px or changing every frame averages away. Size grain
-   and dithers for it, and judge them at 1:1 on a capture taken after a few seconds of real time.
-3. **Stretched halves reveal back normals**: face the normal to the eye in streak mode, or a sheen term goes NaN and
+   and dithers for it, and judge them at 1:1 on a capture taken after a few seconds of real time. Measured: a 1 px
+   stripe pattern keeps about 13 % of its contrast, an 8 px one all of it; a grain hashed per device pixel added
+   +0.3/255 of high-pass RMS over a frame without grain, i.e. nothing. Build grain from noise at the cell size only,
+   with no per-pixel term.
+3. **Tone falloff without reading the frame**: positive grain blends toward the light colour, negative toward the dark
+   one, with alpha |grain|. Lightening then fades in the highlights (`a * (1 - dst)`) and darkening in the shadows
+   (`a * dst`), as on a print. Fold the vignette `v` into the same pair: `alpha = 1 - (1 - a) * v`,
+   `colour = toward * a * v / alpha`.
+4. **Stretched halves reveal back normals**: face the normal to the eye in streak mode, or a sheen term goes NaN and
    the half turns black. Keep the shadow in the original shape (`castShadowPositionNode` = the unstretched position).
-4. **A zoom punch and a smear must not peak together**, or the hero swells during a cut; the check refuses a punch
+5. **A zoom punch and a smear must not peak together**, or the hero swells during a cut; the check refuses a punch
    over 3 % of the camera-to-hero distance.
-5. **Depth of field**: Spline's post-processing DOF blurred the whole frame evenly in tests (its focus units are not
+6. **Depth of field**: Spline's post-processing DOF blurred the whole frame evenly in tests (its focus units are not
    world units). Fake it per layer (a softer far card, a blurred near streak) until measured.
-6. **Every effect reads the shared clock** (speed table, `rush`), so all of them rise and fall together.
+7. **Every effect reads the shared clock** (speed table, `rush`), so all of them rise and fall together.
 
 ## Verify
 
-`node scripts/check.mjs` here (refusals), then the skill's `node scripts/check.mjs` (the camera drops at the rush,
-a frozen clock gives the same frame). In Play: the same camera and travel distance with and without the effect; a
-frozen frame at rush (`window.KIT_FREEZE = 9`) and at cruise; frame intervals in a separate moving run.
+Before tuning any screen effect, one lab frame with 1 px stripes on one half of the screen and 8 px stripes on the
+other, at the same contrast, tells what survives the final filter. `node scripts/check.mjs` here (refusals), then the
+skill's `node scripts/check.mjs` (the camera drops at the rush, a frozen clock gives the same frame). In Play: the
+same camera and travel distance with and without the effect; a frozen frame at rush (`window.KIT_FREEZE = 9`) and at
+cruise; frame intervals in a separate moving run.

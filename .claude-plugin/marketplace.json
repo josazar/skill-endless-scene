@@ -1,5 +1,5 @@
 {
   "name": "skill-endless-scene",
   "owner": { "name": "Joseph AZAR" },
-  "plugins": [{ "name": "spline-endless-scene", "source": "./", "description": "Endless cinematic travel scenes in Spline 3D through the Spline MCP, built from code and sprites" }]
+  "plugins": [{ "name": "endless-scene", "source": "./", "description": "Endless cinematic travel scenes in Spline 3D through the Spline MCP, built from code and sprites" }]
 }

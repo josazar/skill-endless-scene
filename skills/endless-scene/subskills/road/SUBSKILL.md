@@ -1,4 +1,4 @@
-<!-- sub-skill of spline-endless-scene: read ../../SKILL.md first (shared rules, build order) -->
+<!-- sub-skill of endless-scene: read ../../SKILL.md first (shared rules, build order) -->
 # Sub-skill: road (an endless street under a parked vehicle)
 
 **Use for**: an endless highway, a looping street, a boulevard or viaduct under a stationary car, curved or straight
