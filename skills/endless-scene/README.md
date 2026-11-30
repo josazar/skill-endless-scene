@@ -1,18 +1,17 @@
 # Turn an empty 3D scene into an endless cinematic ride
 
-A 3D design and 3D animation skill for Claude Code, Codex and Gemini CLI (any agent that reads `SKILL.md`), with
-the Spline MCP connected.
+A 3D design and 3D animation skill for Claude Code, Codex and Gemini CLI (any agent that reads `SKILL.md`).
 
-![A silver GT racing down an endless garden boulevard at 200 km/h, with speed lines, built in Spline from code](examples/gt-endless-boulevard.jpg)
+![A silver GT racing down an endless garden boulevard at 200 km/h, with speed lines, built from code](examples/gt-endless-boulevard.jpg)
 
 The camera and the hero stay put while the world loops past them: the near ground strobes by, the middle distance
 sweeps across, and a painted horizon barely moves. The agent builds it all from code and image sprites, and the
-result is an editable Spline file you can open, rework by hand and publish as a 3D website.
+result is an editable 3D file you can open, rework by hand and publish as a 3D website.
 
 One `scene.json` describes the shot (a speed table, the camera, the fog, then the parts you want); a composer checks
 every number and writes the `run_code` recipes and one scene document driven by a single clock. "Scripts checked
-offline" means every recipe and the document run against stand-ins of Spline before anything is sent; the look
-itself is still judged in Play.
+offline" means every recipe and the document run against stand-ins of the editor before anything is sent; the
+look itself is still judged in the live preview.
 
 | Sub-skill | Builds | State |
 |---|---|---|
@@ -23,11 +22,11 @@ itself is still judged in Play.
 | [sprites](subskills/sprites/SUBSKILL.md) | 2.5D cut-out characters, trees and props from generated images, keyed and laid out by script | method verified; scripts checked offline |
 | [speed-fx](subskills/speed-fx/SUBSKILL.md) | speed lines, camera push, rush pose and cuts, film grain | method verified; scripts checked offline |
 
-| ![A felt cyclist with a lantern riding an endless knitted path toward a glowing windmill at night, speed lines at the rush](examples/ride-windmill.jpg) | **An endless ride.** A cut-out rider made of sprites pedals down a treadmill path. The knitted banks recycle under the fog, the windmill stays put, and speed lines come in with every rush. The demo the ride, sprites, horizon and speed-fx sub-skills were drawn from, captured in Play. |
+| ![A felt cyclist with a lantern riding an endless knitted path toward a glowing windmill at night, speed lines at the rush](examples/ride-windmill.jpg) | **An endless ride.** A cut-out rider made of sprites pedals down a treadmill path. The knitted banks recycle under the fog, the windmill stays put, and speed lines come in with every rush. The demo the ride, sprites, horizon and speed-fx sub-skills were drawn from, captured in the live preview. |
 |---|---|
 
-**Try it:** "Build an endless ride in Spline: a cyclist on a winding path through soft hills toward a windmill at
-dusk, chase camera, and make it feel fast."
+**Try it:** "Build an endless ride: a cyclist on a winding path through soft hills toward a windmill at dusk,
+chase camera, and make it feel fast."
 
 ## Install
 
@@ -36,7 +35,7 @@ npx skills add josazar/skill-endless-scene
 ```
 
 Or copy this folder into your agent's skills folder: `~/.claude/skills/` (Claude Code), `~/.codex/skills/` (Codex),
-`~/.gemini/skills/` (Gemini CLI). Then connect the Spline MCP and open a Spline 3D file. The checks need Node.js 18+.
+`~/.gemini/skills/` (Gemini CLI). Then connect the Spline MCP and open a 3D file. The checks need Node.js 18+.
 
 [How it works](SKILL.md) · [Open Spline](https://spline.design/?utm_source=github&utm_medium=readme&utm_campaign=endless-scene)
 
