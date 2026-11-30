@@ -23,6 +23,9 @@ itself is still judged in Play.
 | [sprites](skills/spline-endless-scene/subskills/sprites/SUBSKILL.md) | 2.5D cut-out characters, trees and props from generated images, keyed and laid out by script | method verified; scripts checked offline |
 | [speed-fx](skills/spline-endless-scene/subskills/speed-fx/SUBSKILL.md) | speed lines, camera push, rush pose and cuts, film grain | method verified; scripts checked offline |
 
+| ![A felt cyclist with a lantern riding an endless knitted path toward a glowing windmill at night, speed lines at the rush](skills/spline-endless-scene/examples/ride-windmill.jpg) | **An endless ride.** A cut-out rider made of sprites pedals down a treadmill path. The knitted banks recycle under the fog, the windmill stays put, and speed lines come in with every rush. The demo the ride, sprites, horizon and speed-fx sub-skills were drawn from, captured in Play. |
+|---|---|
+
 **Try it:** "Build an endless ride in Spline: a cyclist on a winding path through soft hills toward a windmill at
 dusk, chase camera, and make it feel fast."
 
