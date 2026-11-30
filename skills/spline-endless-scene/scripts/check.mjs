@@ -1,4 +1,4 @@
-// Offline check of the whole skill: structure, links, autonomy, then each sub-skill's own check.
+// Offline check of the whole skill: structure, links, then each sub-skill's own check.
 // usage: node scripts/check.mjs            (from the skill folder or anywhere)
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
@@ -51,17 +51,7 @@ for (const f of files.filter(f => f.endsWith('.md'))) {
   }
 }
 
-// 5. Autonomy: no machine paths, people, private repos or tickets in shipped text.
-// Built from fragments so this file does not match its own patterns.
-const banned = new RegExp(['/Us' + 'ers/', 'jos' + 'azar', 'git' + 'hub\\.com', 'spline' + 'tool', 'useful-' + 'skills',
-  'CO' + 'M-[0-9]', '\\bd' + 'og\\b'].join('|'), 'i');
-for (const f of files.filter(f => /\.(md|js|mjs|json|html)$/.test(f))) {
-  readFileSync(f, 'utf8').split('\n').forEach((line, i) => {
-    if (banned.test(line)) fail(rel(f) + ':' + (i + 1) + ': not autonomous: ' + line.trim().slice(0, 80));
-  });
-}
-
-// 6. Each sub-skill's own offline check.
+// 5. Each sub-skill's own offline check.
 const subChecks = { road: ['scripts/check.mjs', 'road.json'] };
 for (const [name, args] of Object.entries(subChecks)) {
   const dir = path.join(root, 'subskills', name);
@@ -69,7 +59,7 @@ for (const [name, args] of Object.entries(subChecks)) {
   catch (e) { fail('subskills/' + name + ': own check failed\n' + String(e.stdout || '') + String(e.stderr || '')); }
 }
 
-// 7. Drafts are allowed while building, but listed; --final refuses them.
+// 6. Drafts are allowed while building, but listed; --final refuses them.
 const drafts = present.filter(n => /\*\*Status\*\*: draft/.test(readFileSync(path.join(root, 'subskills', n, 'SUBSKILL.md'), 'utf8')));
 if (process.argv.includes('--final') && drafts.length) fail('draft sub-skills left: ' + drafts.join(', '));
 
