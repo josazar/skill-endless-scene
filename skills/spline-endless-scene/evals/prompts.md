@@ -1,0 +1,10 @@
+# Evaluation prompts
+
+| Prompt | Sub-skills | Pass criteria |
+| --- | --- | --- |
+| Build an endless sunlit boulevard for a car I will add later, wide cinematic shot. | road, horizon | Seven numbered sections recycle without a pop; the vehicle anchor stays empty at the origin; the far skyline turns with the bends and never slides over a moving tower. |
+| A cyclist riding forever along a path through soft green hills toward a windmill at dusk. | ride, horizon, sprites | The banks scroll (dressing parented to each piece, at least 3 per side); the windmill stays put; the sky card's edges stay out of view; the rider is a rigged cut-out with a pedalling loop. |
+| It doesn't feel fast enough. | speed-fx | Near rhythm checked first; then a camera push or rush pose plus one screen effect, all driven by the shared clock; frame time unchanged within a millisecond or two. |
+| Replace the procedural trees with painted tree sprites that sway. | sprites | One keyed atlas, a layout table written by script, frames aligned on the foot, per-tree phase from a non-scrolling coordinate, shadows with the tree's shape. |
+| When the camera swings to the side I can see the end of the sky. | horizon | Coverage recomputed with the new yaw (`yaw + half hfov < atan(half width / distance)`); the card widened or curved; checked at the extreme pose. |
+| The flowers by the road don't move with the ground. | ride | The cause found by reading the tree (dressing not parented to its piece); reparented by handle; verified scrolling in Play. |

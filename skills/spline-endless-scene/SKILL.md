@@ -1,0 +1,69 @@
+---
+name: spline-endless-scene
+description: Endless cinematic travel scenes in Spline 3D through the Spline MCP, built from code and sprites - an infinite road under a parked car, an endless ride along a path through hills, a chase camera on a rider, with layered parallax, a painted horizon card, 2.5D cut-out sprites and speed effects (speed lines, streaks, camera push, grain). Use whenever the user wants an infinite or looping road, highway, path or track, a treadmill world, a driving, riding, running or flying shot that never ends, a "feeling of speed", a vehicle or character showcase in motion, or reports the typical defects - a seam or pop when a section recycles, the world's edge or a card's edge showing, a backdrop that slides or looks stuck on, everything moving at the same speed, a flat sprite, scenery that does not scroll, ghosting when things move.
+---
+
+# Endless cinematic scenes in Spline
+
+The camera and the hero (car, rider) stay put; the world flows past them on a loop. What sells the speed is that
+the layers move at different rates: near details strobe past, the middle distance sweeps across, and the far landmark
+barely moves. This skill builds that from `run_code` geometry, an HTML-content document that drives the loop, and
+image sprites on cards, in an editable Spline file.
+
+Tool names are the Spline MCP's (`run_code`, `get_scene_mcp`, `edit_html_content`...; clients may prefix them, e.g.
+`3d_run_code`). Load the MCP's guides once before the first `run_code`: `load_skill` "authoring-guide",
+"authoring-guide-2", "authoring-guide-3". Scripts need Node.js 18+ and no packages.
+
+## Pick the sub-skills
+
+Read only the ones the scene needs. Each one is a `SUBSKILL.md` in `subskills/<name>/` with its own scripts.
+
+| Sub-skill | Builds | Read when |
+|---|---|---|
+| [road](subskills/road/SUBSKILL.md) | a pool of street sections on one periodic curve, a vehicle anchor, a tracking camera | a car, a highway, a city street, a viaduct |
+| [ride](subskills/ride/SUBSKILL.md) | a treadmill landscape: road strip, side banks, dressing parented to scrolling pieces, a speed table | a rider, a runner, a path through hills or a meadow, any non-street world |
+| [horizon](subskills/horizon/SUBSKILL.md) | far layers: a panorama or sky texture on a card, a landmark, fog that ends in the card's colour | anything far: skyline, mountains, sky, moon |
+| [sprites](subskills/sprites/SUBSKILL.md) | 2.5D cut-outs from generated images: keyed sheets, atlases, frame loops, puppet rigs, turned views | a character, trees or props as images instead of meshes |
+| [speed-fx](subskills/speed-fx/SUBSKILL.md) | speed lines, near-prop streaks, speed particles, camera push, cuts, shake, film grain | the user asks for more speed, energy, a cinematic feel |
+
+Shared depth: [references/layers.md](references/layers.md) (planning the three speeds),
+[references/images.md](references/images.md) (getting images into Spline), [references/traps.md](references/traps.md)
+(DSL and bridge traps met while building these scenes).
+
+## Build order
+
+1. **Read the file** (`get_scene_mcp`, `get_html_content`): units, existing camera, lights, document. Bind every call to
+   the file id. Merge into an existing document in its own scope; never drop its behaviours.
+2. **Plan the layers on paper** with [references/layers.md](references/layers.md): which objects are near (pool
+   pieces), mid (pool pieces, larger), far (cards that follow the heading only), and the fog that hides the pool's
+   front edge. Decide the camera first; everything else is planned from it.
+3. **Build the pool** with road or ride, then the far layers with horizon, then sprites, then speed-fx last.
+   Check each `run_code` result's object count.
+4. **One document drives everything** from one clock (rule 3). Send minimal edits, never the whole document again.
+5. **Verify in Play** (below) after each layer, from the shot camera, at the delivery aspect ratio.
+
+## Shared rules (each one cost a round trip)
+
+1. **Fixed pool, no creation per frame.** Pieces recycle behind the camera and re-enter beyond the fog. The fog's far
+   distance must be shorter than the pool's visible front, or the re-entry shows as a pop.
+2. **At least 3 pieces per scrolling strip** (banks, verges, walls): with 2, the far edge swings by a whole piece.
+3. **One clock: integrate distance once.** Speed comes from a table (cruise, rush...), distance is integrated from it,
+   and every shader and animation reads distance (or ride time = distance / speed), not wall time. Frozen captures then
+   match, and a rush speeds up the road, the grass and the particles together.
+4. **Everything a piece carries is parented to it**, by object handle. A parent given by name reparents nothing,
+   silently; read the tree back after the build and check that the dressing scrolls.
+5. **Near speed comes from rhythm**: lane dashes, bollards, shadows, grass tufts, flowers at the verge. Big rounded
+   masses near the road read as static scenery: keep near dressing low and repeated.
+6. **Far layers never travel**: they turn with the camera's heading and drift a bounded amount sideways. Anything
+   that touches the ground in view (a tower foot, a bridge end) belongs to a moving piece, not to a card.
+7. **Custom TSL materials that move vertices assign `positionPrevious`**, or the renderer's temporal AA ghosts them as
+   soon as anything moves.
+8. **When the camera's range grows** (orbit, cuts, side shots), re-check every card's coverage:
+   `yaw + half horizontal fov < atan(half width / distance)`.
+
+## Verify in Play
+
+Run each sub-skill's offline check (`node scripts/check.mjs` in this folder runs them all). Then watch one full
+pool cycle from the shot camera: a recycle at the far edge, both bends, the closest approach of each landmark, a
+painted dash through a handoff. Take a second capture before calling something broken: a capture right after an edit
+is mid-load. Remove every debug change (tints, frozen time, moved camera) before handing the file back.

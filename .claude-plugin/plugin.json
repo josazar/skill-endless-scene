@@ -1,0 +1,7 @@
+{
+  "name": "spline-endless-scene",
+  "description": "Endless cinematic travel scenes in Spline 3D through the Spline MCP, built from code and sprites",
+  "version": "0.1.0",
+  "author": { "name": "Joseph AZAR" },
+  "license": "MIT"
+}
