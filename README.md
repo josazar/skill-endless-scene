@@ -3,7 +3,7 @@
 A 3D design and 3D animation skill for Claude Code, Codex and Gemini CLI (any agent that reads `SKILL.md`), with
 the Spline MCP connected.
 
-![A sunlit boulevard seen from the tracking camera of an endless road](skills/spline-endless-scene/examples/road-boulevard.jpg)
+![A silver GT racing down an endless garden boulevard at 200 km/h, with speed lines, built in Spline from code](skills/spline-endless-scene/examples/gt-endless-boulevard.jpg)
 
 The camera and the hero stay put while the world loops past them: the near ground strobes by, the middle distance
 sweeps across, and a painted horizon barely moves. The agent builds it all from code and image sprites, and the
