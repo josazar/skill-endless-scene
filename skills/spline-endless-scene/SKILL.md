@@ -27,7 +27,8 @@ Read only the ones the scene needs. Each one is a `SUBSKILL.md` in `subskills/<n
 | [sprites](subskills/sprites/SUBSKILL.md) | 2.5D cut-outs from generated images: keyed sheets, atlases, frame loops, puppet rigs, turned views | a character, trees or props as images instead of meshes |
 | [speed-fx](subskills/speed-fx/SUBSKILL.md) | speed lines, near-prop streaks, speed particles, camera push, cuts, shake, film grain | the user asks for more speed, energy, a cinematic feel |
 
-Shared depth: [references/layers.md](references/layers.md) (planning the three speeds),
+Shared depth: [references/hero.md](references/hero.md) (where the hero comes from: sprites, generated images or 3D,
+a rigged model, code; prompts; Spline's generators), [references/layers.md](references/layers.md) (planning the three speeds),
 [references/images.md](references/images.md) (getting images into Spline), [references/traps.md](references/traps.md)
 (DSL and bridge traps met while building these scenes).
 
@@ -38,18 +39,21 @@ Shared depth: [references/layers.md](references/layers.md) (planning the three s
 2. **Plan the layers on paper** with [references/layers.md](references/layers.md): which objects are near (pool
    pieces), mid (pool pieces, larger), far (cards that follow the heading only), and the fog that hides the pool's
    front edge. Decide the camera first; everything else is planned from it.
-3. **Write `scene.json`** (start from [scripts/example-scene.json](scripts/example-scene.json)): the shared `clock`,
+3. **Settle the hero with the user** ([references/hero.md](references/hero.md)): sprites from a generated sheet, an
+   image or a 3D model generated in Spline, their own rigged model, or code. Recommend one for the camera and the
+   style, give them the prompt to run, and never start a paid generation without their yes.
+4. **Write `scene.json`** (start from [scripts/example-scene.json](scripts/example-scene.json)): the shared `clock`,
    `camera`, `fog`, then a block per part (`ride`, `horizon`, `sprites`, `speedFx`). Then
    `node scripts/compose.mjs scene.json out/` checks every number and writes numbered `run_code` recipes and one
    `scene.html`. The road and the vehicle have their own emitters; add the other parts to a road scene with
    `--merge <road ride.html>`.
-4. **Build in order**: the hero first (vehicle, or the stage that holds a rider's sprites), then the pool (road or
+5. **Build in order**: the hero first (vehicle, or the stage that holds a rider's sprites), then the pool (road or
    ride), the far layers, the sprites, speed-fx last. One recipe per `run_code` call; check each result's object
    count. Then set the one document, which drives everything from one clock (rule 3); later changes are minimal
    edits, never the whole document again.
-5. **Get the images in**: each `Tex <Name>` slot plane waits for the user to drop its image
+6. **Get the images in**: each `Tex <Name>` slot plane waits for the user to drop its image
    ([references/images.md](references/images.md)); until then the document shows stand-ins or hides those sprites.
-6. **Verify in Play** (below) after each layer, from the shot camera, at the delivery aspect ratio.
+7. **Verify in Play** (below) after each layer, from the shot camera, at the delivery aspect ratio.
 
 ## Shared rules (each one cost a round trip)
 

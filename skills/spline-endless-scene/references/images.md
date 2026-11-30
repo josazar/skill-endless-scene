@@ -3,6 +3,8 @@
 Sprites, sky textures and panorama cards need image files inside the Spline file. The Spline MCP has no direct
 image import for textures, so use one of these, in order of preference.
 
+0. **Generated inside Spline** (`generate_image`, credits, only with the user's yes): it lands on a camera-fitted
+   plane in the file; rename that plane `Tex <Name>` and key it in the shader. See [hero.md](hero.md).
 1. **The user imports it.** Give the exact file name, ask the user to drag it into the open scene and leave it
    selected. Once they confirm, inspect the selection's material through the MCP and reuse that image asset for
    every card or part that needs it. One import serves a whole atlas.

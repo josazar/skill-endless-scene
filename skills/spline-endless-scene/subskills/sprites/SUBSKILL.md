@@ -14,14 +14,18 @@ turned views (rule 4) or a mesh.
 
 ## Build
 
-1. **One sheet per subject**, all parts at the same scale, on a flat chroma green, from the camera's angle: parts
-   separate (body, each leg, vehicle, loose accessories) so they can be rigged. For trees or a loop: one row per kind,
-   frames along the row (a sway, a pedal turn), on a regular grid.
+1. **One sheet per subject**, all parts at the same scale, on a flat screen colour the subject does not wear (green,
+   or magenta for a green coat), from the camera's angle: parts separate (body, each leg, vehicle, loose accessories)
+   so they can be rigged. For trees or a loop: one row per kind, frames along the row, on a regular grid. The prompts
+   and the choice between a sheet, a Spline generation and a 3D model are in
+   [references/hero.md](../../references/hero.md).
 2. **Key it and write its layout by script**, never by eye:
    `node subskills/sprites/scripts/key.mjs sheet.png keyed.png layout.json --names Body,Bike,Lantern` (parts, found as
    connected regions in reading order) or `--grid 4x3 --names Cypress,Oval,Shrub` (frame rows, each frame cropped on
    its content and aligned on its foot so the loop does not jitter). Node only, PNG in (convert a JPEG first).
-   Check the printed sizes; `--join` merges parts a few pixels apart, `--min` clears specks.
+   Check the printed sizes; `--join` merges parts a few pixels apart, `--min` clears specks; `--key ff00ff` for a
+   magenta screen. An image generated inside Spline never reaches the disk: give its sheet `"chroma": "#00ff00"` and
+   an inline layout of one full-image part, and the shader keys it.
 3. **Describe the sheets** in `scene.json` (`sprites.sheets`): `name`, `unitsPerPixel` (one scale per sheet),
    `layout` (the file), `parent` (`Hero Anchor` for the hero), and per part `at` (position from the parent),
    `pivot` (`foot`, `centre` or `[u, v]`), `swing` (degrees about the pivot) and `hz`, `lean` (top sway, units),

@@ -20,9 +20,15 @@ KIT.part('sprites', async (kit) => {
         }
         const du = p.rects[0][2], dv = p.rects[0][3];
         const at = (q) => t.vec2(q.x.mul(du).add(u0), q.y.mul(dv).add(v0));
-        const s0 = t.texture(tex, at(uv)), rgb = p.gamma === 1 ? s0.rgb : s0.rgb.pow(p.gamma);
+        // an unkeyed sheet (s.screen): alpha from the screen colour's dominance, and its spill pulled down
+        const comps = (x) => [x.r, x.g, x.b], S = s.screen;
+        const weakMax = (x) => S.weak.map((c) => comps(x)[c]).reduce((a, b) => t.max(a, b));
+        const alphaOf = (x) => (S ? x.a.mul(t.float(1).sub(t.smoothstep(0.08, 0.22, S.strong.map((c) => comps(x)[c]).reduce((a, b) => t.min(a, b)).sub(weakMax(x))))) : x.a);
+        const raw = t.texture(tex, at(uv));
+        const s0 = { rgb: S ? t.vec3(...comps(raw).map((v, c) => (S.strong.includes(c) ? t.min(v, weakMax(raw)) : v))) : raw.rgb, a: alphaOf(raw) };
+        const rgb = p.gamma === 1 ? s0.rgb : s0.rgb.pow(p.gamma);
         // volume: the alpha gradient at four radii (sheet pixels), clamped to the part so a rect edge is not a rim
-        const aT = (dx, dy) => t.texture(tex, at(t.vec2(uv.x.add(dx), uv.y.add(dy)).clamp(0, 1))).a;
+        const aT = (dx, dy) => alphaOf(t.texture(tex, at(t.vec2(uv.x.add(dx), uv.y.add(dy)).clamp(0, 1))));
         const grad = (r) => t.vec2(aT(r / p.px[0], 0).sub(aT(-r / p.px[0], 0)), aT(0, r / p.px[1]).sub(aT(0, -r / p.px[1])));
         const g = grad(3).add(grad(6)).add(grad(10)).add(grad(14)).mul(0.55 * p.bulge);
         m.normalNode = t.transformNormalToView(t.normalize(t.vec3(g.x.negate(), g.y.negate(), 1)));

@@ -1,6 +1,6 @@
 // Key a chroma-screen sheet to alpha and write its layout table (never measure a sheet by eye).
 // usage: node key.mjs sheet.png keyed.png layout.json [options]
-//   --key 00ff00     screen colour (its strongest channel is keyed; default green)
+//   --key 00ff00     screen colour (default green; ff00ff magenta when the subject wears green)
 //   --soft 0.08,0.22 dominance of that channel over the others where alpha goes from 1 to 0
 //   --join 3         pixels: parts closer than this are one part (a hat and its pompom)
 //   --min 400        pixels: smaller blobs are specks, cleared from the output
@@ -15,14 +15,22 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { decodePNG, encodePNG } from './png.mjs';
 
+// The screen's strong channels (one for green or blue, two for magenta) against its weak ones: a pixel's dominance
+// is min(strong) - max(weak). Pick a screen colour the subject does not wear (magenta for a green coat).
+export function screenChannels(keyHex) {
+  const k = [0, 2, 4].map((i) => parseInt(keyHex.replace('#', '').slice(i, i + 2), 16));
+  const strong = [0, 1, 2].filter((c) => k[c] > 127), weak = [0, 1, 2].filter((c) => k[c] <= 127);
+  if (!strong.length || !weak.length) throw new Error('key colour ' + keyHex + ': use a saturated screen colour (00ff00, 0000ff, ff00ff)');
+  return { strong, weak };
+}
+
 export function key(img, { keyHex = '00ff00', soft = [0.08, 0.22] } = {}) {
-  const k = [0, 2, 4].map((i) => parseInt(keyHex.slice(i, i + 2), 16)), c = k.indexOf(Math.max(...k));
-  const others = [0, 1, 2].filter((i) => i !== c), { width, height, data } = img, out = Buffer.from(data);
+  const { strong, weak } = screenChannels(keyHex), { width, height, data } = img, out = Buffer.from(data);
   for (let p = 0; p < width * height * 4; p += 4) {
-    const dom = (data[p + c] - Math.max(data[p + others[0]], data[p + others[1]])) / 255;
+    const hi = Math.min(...strong.map((c) => data[p + c])), lo = Math.max(...weak.map((c) => data[p + c])), dom = (hi - lo) / 255;
     const u = Math.min(1, Math.max(0, (dom - soft[0]) / (soft[1] - soft[0]))), a = 1 - u * u * (3 - 2 * u);
     out[p + 3] = Math.round(a * data[p + 3]);
-    if (a < 1) out[p + c] = Math.min(data[p + c], Math.round(Math.max(data[p + others[0]], data[p + others[1]]) + Math.max(0, dom) * 255 * a)); // despill
+    if (a < 1) for (const c of strong) out[p + c] = Math.min(data[p + c], Math.round(lo + Math.max(0, dom) * 255 * a)); // despill
   }
   return { width, height, data: out };
 }

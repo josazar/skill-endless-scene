@@ -45,6 +45,15 @@ const alpha = (x, y) => keyed.data[(y * W + x) * 4 + 3];
 assert(alpha(5, 5) === 0 && alpha(300, 10) === 0, 'the green screen is keyed out');
 assert(alpha(40, 60) === 255 && alpha(150, 70) === 255 && alpha(80, 160) === 255, 'parts stay opaque');
 
+// magenta screen: a green coat stays, the magenta goes
+{
+  const m = { width: 40, height: 20, data: Buffer.alloc(40 * 20 * 4) };
+  for (let i = 0; i < 40 * 20; i++) m.data.set(i % 40 < 20 ? [235, 30, 225, 255] : [40, 170, 60, 255], i * 4);
+  const k = key(m, { keyHex: 'ff00ff' });
+  assert(k.data[3] === 0 && k.data[30 * 4 + 3] === 255, 'magenta keyed out, green kept');
+  assert.throws(() => key(m, { keyHex: '808080' }), /saturated/, 'a grey key is refused');
+}
+
 // 3. Parts in reading order, the speck cleared, rects in UV with v up, the foot at the bottom centre.
 const lay = layout(keyed, { names: ['Red', 'Cream', 'Blue'], pad: 2, min: 50 });
 assert.deepEqual(Object.keys(lay.parts), ['Red', 'Cream', 'Blue'], 'reading order: rows top to bottom, then left to right');

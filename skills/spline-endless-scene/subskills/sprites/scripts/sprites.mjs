@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { num, rngSource, root, source } from '../../../scripts/lib.mjs';
+import { screenChannels } from './key.mjs';
 
 const PART = { at: [0, 0, 0], pivot: 'foot', swing: 0, hz: 0.8, lean: 0, fps: 0, boil: 0.1, bulge: 1, glow: 0.2, gamma: 1, shadow: true };
 
@@ -23,7 +24,9 @@ export function resolve(cfg, scene, base = process.cwd()) {
       const k = s0.unitsPerPixel, piv = p.pivot === 'foot' ? l.foot : p.pivot === 'centre' ? [0.5, 0.5] : p.pivot;
       parts[n] = { ...p, rects: l.rects, px: l.size, size: [l.size[0] * k, l.size[1] * k], pivot: piv };
     }
-    return { slot: 'Tex ' + s0.name, parent: null, scatter: null, ...s0, layout: undefined, parts };
+    // chroma: the sheet was not keyed on disk (an image generated inside Spline): key it in the shader
+    const screen = s0.chroma ? screenChannels(s0.chroma) : null;
+    return { slot: 'Tex ' + s0.name, parent: null, scatter: null, ...s0, layout: undefined, parts, screen };
   });
   return { sheets };
 }
