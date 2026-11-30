@@ -23,7 +23,7 @@ dusk, chase camera, and make it feel fast."
 ## Install
 
 ```sh
-npx skills add josazar/spline-endless-scene
+npx skills add josazar/skill-endless-scene
 ```
 
 Or copy this folder into your agent's skills folder: `~/.claude/skills/` (Claude Code), `~/.codex/skills/` (Codex),
