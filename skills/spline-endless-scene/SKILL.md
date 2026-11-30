@@ -38,10 +38,18 @@ Shared depth: [references/layers.md](references/layers.md) (planning the three s
 2. **Plan the layers on paper** with [references/layers.md](references/layers.md): which objects are near (pool
    pieces), mid (pool pieces, larger), far (cards that follow the heading only), and the fog that hides the pool's
    front edge. Decide the camera first; everything else is planned from it.
-3. **Build the hero first** (vehicle, or the sprites of a rider), **then the pool** with road or ride, then the far layers with horizon, then sprites, then speed-fx last.
-   Check each `run_code` result's object count.
-4. **One document drives everything** from one clock (rule 3). Send minimal edits, never the whole document again.
-5. **Verify in Play** (below) after each layer, from the shot camera, at the delivery aspect ratio.
+3. **Write `scene.json`** (start from [scripts/example-scene.json](scripts/example-scene.json)): the shared `clock`,
+   `camera`, `fog`, then a block per part (`ride`, `horizon`, `sprites`, `speedFx`). Then
+   `node scripts/compose.mjs scene.json out/` checks every number and writes numbered `run_code` recipes and one
+   `scene.html`. The road and the vehicle have their own emitters; add the other parts to a road scene with
+   `--merge <road ride.html>`.
+4. **Build in order**: the hero first (vehicle, or the stage that holds a rider's sprites), then the pool (road or
+   ride), the far layers, the sprites, speed-fx last. One recipe per `run_code` call; check each result's object
+   count. Then set the one document, which drives everything from one clock (rule 3); later changes are minimal
+   edits, never the whole document again.
+5. **Get the images in**: each `Tex <Name>` slot plane waits for the user to drop its image
+   ([references/images.md](references/images.md)); until then the document shows stand-ins or hides those sprites.
+6. **Verify in Play** (below) after each layer, from the shot camera, at the delivery aspect ratio.
 
 ## Shared rules (each one cost a round trip)
 
@@ -64,7 +72,10 @@ Shared depth: [references/layers.md](references/layers.md) (planning the three s
 
 ## Verify in Play
 
-Run each sub-skill's offline check (`node scripts/check.mjs` in this folder runs them all). Then watch one full
+Run the offline checks: `node scripts/check.mjs` in this folder runs every sub-skill's own check and then composes the
+example scene and runs its recipes and document against stand-ins of the DSL and the renderer (names, parenting,
+winding, recycling, materials, a frozen clock); `node scripts/check_scene.mjs scene.json` does the same for yours.
+They cannot judge a look. Freeze a capture with `window.KIT_FREEZE = 9` (seconds into the speed table). Then watch one full
 pool cycle from the shot camera: a recycle at the far edge, both bends, the closest approach of each landmark, a
 painted dash through a handoff. Take a second capture before calling something broken: a capture right after an edit
 is mid-load. Remove every debug change (tints, frozen time, moved camera) before handing the file back.

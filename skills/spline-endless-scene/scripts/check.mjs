@@ -51,13 +51,19 @@ for (const f of files.filter(f => f.endsWith('.md'))) {
   }
 }
 
-// 5. Each sub-skill's own offline check.
-const subChecks = { road: ['scripts/check.mjs', 'road.json'], vehicle: ['scripts/check.mjs', 'scripts/designs/neo-retro-gt.json'] };
+// 5. Each sub-skill's own offline check, then the composed example scene end to end.
+const subChecks = {
+  road: ['scripts/check.mjs', 'road.json'], vehicle: ['scripts/check.mjs', 'scripts/designs/neo-retro-gt.json'],
+  ride: ['scripts/check.mjs'], horizon: ['scripts/check.mjs'], sprites: ['scripts/check.mjs'], 'speed-fx': ['scripts/check.mjs'],
+};
+for (const n of present) if (!subChecks[n]) fail('subskills/' + n + ': no offline check listed in scripts/check.mjs');
 for (const [name, args] of Object.entries(subChecks)) {
   const dir = path.join(root, 'subskills', name);
   try { execFileSync(process.execPath, args, { cwd: dir, stdio: 'pipe' }); }
   catch (e) { fail('subskills/' + name + ': own check failed\n' + String(e.stdout || '') + String(e.stderr || '')); }
 }
+try { execFileSync(process.execPath, [path.join(root, 'scripts/check_scene.mjs')], { cwd: root, stdio: 'pipe' }); }
+catch (e) { fail('composed example scene failed\n' + String(e.stdout || '') + String(e.stderr || '')); }
 
 // 6. Drafts are allowed while building, but listed; --final refuses them.
 const drafts = present.filter(n => /\*\*Status\*\*: draft/.test(readFileSync(path.join(root, 'subskills', n, 'SUBSKILL.md'), 'utf8')));
