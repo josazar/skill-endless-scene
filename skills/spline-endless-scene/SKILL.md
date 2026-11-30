@@ -1,6 +1,6 @@
 ---
 name: spline-endless-scene
-description: Endless cinematic travel scenes in Spline 3D through the Spline MCP, built from code and sprites - an infinite road under a parked car, an endless ride along a path through hills, a chase camera on a rider, with layered parallax, a painted horizon card, 2.5D cut-out sprites and speed effects (speed lines, streaks, camera push, grain). Use whenever the user wants an infinite or looping road, highway, path or track, a treadmill world, a driving, riding, running or flying shot that never ends, a "feeling of speed", a vehicle or character showcase in motion, or reports the typical defects - a seam or pop when a section recycles, the world's edge or a card's edge showing, a backdrop that slides or looks stuck on, everything moving at the same speed, a flat sprite, scenery that does not scroll, ghosting when things move.
+description: Endless cinematic travel scenes in Spline 3D through the Spline MCP, built from code and sprites - an infinite road under a procedural car, an endless ride along a path through hills, a chase camera on a rider, with layered parallax, a painted horizon card, 2.5D cut-out sprites and speed effects (speed lines, streaks, camera push, grain). Use whenever the user wants an infinite or looping road, highway, path or track, a treadmill world, a driving, riding, running or flying shot that never ends, a "feeling of speed", a vehicle or character showcase in motion, or reports the typical defects - a seam or pop when a section recycles, the world's edge or a card's edge showing, a backdrop that slides or looks stuck on, everything moving at the same speed, a flat sprite, scenery that does not scroll, ghosting when things move.
 ---
 
 # Endless cinematic scenes in Spline
@@ -21,6 +21,7 @@ Read only the ones the scene needs. Each one is a `SUBSKILL.md` in `subskills/<n
 | Sub-skill | Builds | Read when |
 |---|---|---|
 | [road](subskills/road/SUBSKILL.md) | a pool of street sections on one periodic curve, a vehicle anchor, a tracking camera | a car, a highway, a city street, a viaduct |
+| [vehicle](subskills/vehicle/SUBSKILL.md) | a procedural car from a reference sheet (editable meshes, metal and glass shaders) on the road's vehicle anchor | the hero is a car: build it before the road |
 | [ride](subskills/ride/SUBSKILL.md) | a treadmill landscape: road strip, side banks, dressing parented to scrolling pieces, a speed table | a rider, a runner, a path through hills or a meadow, any non-street world |
 | [horizon](subskills/horizon/SUBSKILL.md) | far layers: a panorama or sky texture on a card, a landmark, fog that ends in the card's colour | anything far: skyline, mountains, sky, moon |
 | [sprites](subskills/sprites/SUBSKILL.md) | 2.5D cut-outs from generated images: keyed sheets, atlases, frame loops, puppet rigs, turned views | a character, trees or props as images instead of meshes |
@@ -37,7 +38,7 @@ Shared depth: [references/layers.md](references/layers.md) (planning the three s
 2. **Plan the layers on paper** with [references/layers.md](references/layers.md): which objects are near (pool
    pieces), mid (pool pieces, larger), far (cards that follow the heading only), and the fog that hides the pool's
    front edge. Decide the camera first; everything else is planned from it.
-3. **Build the pool** with road or ride, then the far layers with horizon, then sprites, then speed-fx last.
+3. **Build the hero first** (vehicle, or the sprites of a rider), **then the pool** with road or ride, then the far layers with horizon, then sprites, then speed-fx last.
    Check each `run_code` result's object count.
 4. **One document drives everything** from one clock (rule 3). Send minimal edits, never the whole document again.
 5. **Verify in Play** (below) after each layer, from the shot camera, at the delivery aspect ratio.

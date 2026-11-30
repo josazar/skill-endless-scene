@@ -52,7 +52,7 @@ for (const f of files.filter(f => f.endsWith('.md'))) {
 }
 
 // 5. Each sub-skill's own offline check.
-const subChecks = { road: ['scripts/check.mjs', 'road.json'] };
+const subChecks = { road: ['scripts/check.mjs', 'road.json'], vehicle: ['scripts/check.mjs', 'scripts/designs/neo-retro-gt.json'] };
 for (const [name, args] of Object.entries(subChecks)) {
   const dir = path.join(root, 'subskills', name);
   try { execFileSync(process.execPath, args, { cwd: dir, stdio: 'pipe' }); }

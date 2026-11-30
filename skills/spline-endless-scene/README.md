@@ -12,6 +12,7 @@ result is an editable Spline file you can open, rework by hand and publish as a 
 | Sub-skill | Builds | State |
 |---|---|---|
 | [road](subskills/road/SUBSKILL.md) | an endless street or highway under a parked car, straight or with S-bends, with a vehicle anchor | verified in Play |
+| [vehicle](subskills/vehicle/SUBSKILL.md) | a procedural car from a reference sheet, with brushed-metal, glass and LED shaders, on the road | car verified; on the road: early |
 | [ride](subskills/ride/SUBSKILL.md) | a treadmill landscape for a rider or runner: path, scrolling banks, dressing, a speed table | early: rules, scripts coming |
 | [horizon](subskills/horizon/SUBSKILL.md) | skylines, ranges and skies as textured cards that turn with the road | early: rules, scripts coming |
 | [sprites](subskills/sprites/SUBSKILL.md) | 2.5D cut-out characters, trees and props from generated images | early: rules, scripts coming |

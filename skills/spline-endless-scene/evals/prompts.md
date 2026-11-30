@@ -3,6 +3,7 @@
 | Prompt | Sub-skills | Pass criteria |
 | --- | --- | --- |
 | Build an endless sunlit boulevard for a car I will add later, wide cinematic shot. | road, horizon | Seven numbered sections recycle without a pop; the vehicle anchor stays empty at the origin; the far skyline turns with the bends and never slides over a moving tower. |
+| Put a low silver GT on the endless boulevard and make it drive. | vehicle, road | The car is built before the road; its studio floor is gone and the road's camera is the Play camera; the car sits under `Vehicle Anchor` with its tyres at Y = 0 facing +X; its wheels turn at the road's speed and stop when the speed is zero. |
 | A cyclist riding forever along a path through soft green hills toward a windmill at dusk. | ride, horizon, sprites | The banks scroll (dressing parented to each piece, at least 3 per side); the windmill stays put; the sky card's edges stay out of view; the rider is a rigged cut-out with a pedalling loop. |
 | It doesn't feel fast enough. | speed-fx | Near rhythm checked first; then a camera push or rush pose plus one screen effect, all driven by the shared clock; frame time unchanged within a millisecond or two. |
 | Replace the procedural trees with painted tree sprites that sway. | sprites | One keyed atlas, a layout table written by script, frames aligned on the foot, per-tree phase from a non-scrolling coordinate, shadows with the tree's shape. |
