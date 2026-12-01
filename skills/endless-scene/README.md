@@ -17,6 +17,7 @@ look itself is still judged in the live preview.
 |---|---|---|
 | [road](subskills/road/SUBSKILL.md) | an endless street or highway under a parked car, straight or with S-bends, with a vehicle anchor | verified in Play |
 | [vehicle](subskills/vehicle/SUBSKILL.md) | a procedural car from a reference sheet, with brushed-metal, glass and LED shaders, on the road | car verified; on the road: early |
+| [animal](subskills/animal/SUBSKILL.md) | a horse or any four-legged GLB rigged in Blender, walking, trotting and galloping at the ride's speed, hooves locked on the ground | rig and gait verified in Play; on the treadmill: early |
 | [ride](subskills/ride/SUBSKILL.md) | a treadmill landscape for a rider or runner: path, scrolling banks, dressing, a speed table | method verified; scripts checked offline |
 | [horizon](subskills/horizon/SUBSKILL.md) | skylines, ranges and skies as textured cards that turn with the road | method verified; scripts checked offline |
 | [sprites](subskills/sprites/SUBSKILL.md) | 2.5D cut-out characters, trees and props from generated images, keyed and laid out by script | method verified; scripts checked offline |
@@ -34,6 +35,10 @@ look itself is still judged in the live preview.
 <tr>
 <td width="50%"><img src="examples/ride-windmill.jpg" alt="A felt cyclist with a lantern riding an endless knitted path toward a glowing windmill at night, speed lines at the rush"></td>
 <td><b>An endless ride.</b> A cut-out rider made of sprites pedals down a treadmill path. The knitted banks recycle under the fog, the windmill stays put, and speed lines come in with every rush. The demo the ride, sprites, horizon and speed-fx sub-skills were drawn from, captured in the live preview.<br><br><b>Prompt:</b> <i>"Build an endless ride: a cyclist on a winding path through soft hills toward a windmill at dusk, chase camera, and make it feel fast."</i></td>
+</tr>
+<tr>
+<td width="50%"><img src="examples/horse-team-play.jpg" alt="Four frames of a harnessed pair of draught horses pulling a lantern-lit coach at dusk: walk, trot and two moments of the gallop"></td>
+<td><b>A horse team from a static GLB.</b> The <a href="subskills/animal/SUBSKILL.md">animal</a> sub-skill took a generated horse with no skeleton (made from <a href="examples/horse-reference-views.webp">four reference views</a>), rigged it in Blender with 35 bones, and drives its walk, trot and gallop from the scene's document: each hoof stays locked on the ground while it bears weight, the legs reach it by inverse kinematics, and the gait changes with the coach's speed. Hoof slip measured in the live preview: 0.0 mm, with no frame-time cost for the pair.<br><br><b>Prompt:</b> <i>"Here is a horse GLB. Rig it, make a pair, and hitch them to my coach: they walk, trot and gallop with its speed, turn with the front axle, and kick up dust."</i></td>
 </tr>
 </table>
 

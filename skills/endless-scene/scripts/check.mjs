@@ -54,7 +54,7 @@ for (const f of files.filter(f => f.endsWith('.md'))) {
 // 5. Each sub-skill's own offline check, then the composed example scene end to end.
 const subChecks = {
   road: ['scripts/check.mjs', 'road.json'], vehicle: ['scripts/check.mjs', 'scripts/designs/neo-retro-gt.json'],
-  ride: ['scripts/check.mjs'], horizon: ['scripts/check.mjs'], sprites: ['scripts/check.mjs'], 'speed-fx': ['scripts/check.mjs'],
+  ride: ['scripts/check.mjs'], animal: ['scripts/check.mjs'], horizon: ['scripts/check.mjs'], sprites: ['scripts/check.mjs'], 'speed-fx': ['scripts/check.mjs'],
 };
 for (const n of present) if (!subChecks[n]) fail('subskills/' + n + ': no offline check listed in scripts/check.mjs');
 for (const [name, args] of Object.entries(subChecks)) {
