@@ -126,6 +126,16 @@ body with bump stops, an orbit/chase camera and an engine sound. The document is
 temporary script, read the groups back with `findObjectByName`, grab frames, remove the script; then ask the user
 to confirm steering, drag orbit and sound.
 
+Adding motion to a vehicle built by hand, or one whose axle turns as a whole (a cart, a carriage, a trailer):
+
+- **Tag every part before modelling**: sprung (rides with the body), unsprung (stays with the axles) or steered.
+  One mesh, one tag; regroup by tag. A plate bolted to the body but meshed with an axle part slides on the body.
+- **Give each moving group its pivot explicitly**: move the group to the pivot (axle centre, kingpin), then set its
+  children back to their local offsets. A whole axle turning on a kingpin is one group, bolts and springs included;
+  wheels outside it are rotated about the kingpin in code and take rotation (0, steer, -spin).
+- **Measure what the drive reaches**: drag caps the speed below `topSpeed`; read speed, yaw and wheel angle from an
+  autopilot run. Measure the frame time parked and moving: they differ (findings, Driving).
+
 ## When it goes wrong
 
 Bulge between stations -> a station row is off (overlay). Tyre through the body -> `halfTrack`/`width` (check). No
@@ -136,5 +146,7 @@ wrap the roof edge: start them at `roofEdge+2`, rear glass only between the pill
 a crease column). Vents grey -> a lens over an opening (only emissive lamps get one). Wheel lip a whitewall ->
 `contrast` (rule 9). Raised pod does not read -> `flat: true`. Upper flanks white or a cyan tail -> rule 2. Brushing
 like wood grain -> lower `brush` frequencies. Car floats -> `contactShadow`. Interior or shadow left behind while
-driving -> a shader reads `positionWorld` (use `positionLocal`). Spins on the spot -> lower `drive.grip`. "Loop budget
+driving -> a shader reads `positionWorld` (use `positionLocal`). Spins on the spot -> lower `drive.grip`. A fitting slides on the
+body when it bounces -> it is meshed or grouped with the axles (tags). Slower only while moving -> shadow-casting
+point lights. Wood grain or brushing runs across a beam -> its UVs follow world axes, not its length. "Loop budget
 exceeded" -> rule 1. Part in the wrong colour after a test -> rule 4.

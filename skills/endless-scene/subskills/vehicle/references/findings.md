@@ -116,6 +116,29 @@ recipes and an offline check.
 - **Verification.** No key can be pressed over the bridge: an autopilot hook (`window.GT_AUTO`) drives it, the groups
   are read back, and a person confirms keys, drag orbit and sound. A frame taken the instant the car stops shows the
   camera still easing: measure, or wait 0.8 s.
+- **Sprung, unsprung, steered.** A drive pass on a vehicle that was modelled as one still object found six parts
+  in the wrong group: corner plates and side steps that stayed with the axle while the body bounced, a hand lever
+  split from its seat, bolts that did not turn with their axle. Each was a mesh that mixed two roles, or a part
+  filed by where it sits, not by what it is bolted to. Tag at the parts list; never mix two tags in one mesh.
+- **Pivots.** A group made by grouping a selection has its pivot wherever the bridge puts it. Move the group to
+  the pivot, then give its children their local offsets back, and read both in the next call.
+- **A whole axle on a kingpin.** One group for the axle and what turns with it; the wheels keep their own groups
+  (they also spin), are rotated about the kingpin in code, and take rotation (0, steer, -spin): with Spline's XYZ
+  order the yaw applies after the spin, so the wheel stays a vertical disc.
+- **Top speed.** With `drag` 0.25 and an acceleration that tapers with speed, a top speed set to 11 m/s settled at
+  7.5. Check the speed an autopilot run reaches, or lower the drag.
+- **Moving costs more than parked.** Three shadow-casting point lights carried by the vehicle cost nothing parked
+  (16.7 ms) and 1.5 to 3 ms per frame once it moved (18 to 19.5 ms, dropped frames). Updating six more objects per
+  frame over the bridge cost nothing measurable. Measure parked and moving separately, change one thing per run.
+- **Objects made while driving.** `createObject` took about 0.18 s per object: strips laid behind the wheels one
+  at a time fell behind above 7 m/s and left gaps. Make the pool at load, parked out of sight, and only move it.
+- **Effects carried by the vehicle** (dirt, thrown particles) are computed in the mesh's own space and driven by
+  uniforms written from the drive loop (speed, time, distance, yaw): they turn with a wheel and cost no bridge
+  call. A particle system is one mesh of collapsed quads opened toward the camera in `positionNode`.
+- **An effect that does not show.** Render its mask in a loud colour at full opacity before changing anything: one
+  capture tells "not drawn" from "drawn but too small, too dark or hidden". Two guessed causes were wrong here.
+- **Grain along a beam.** A box whose UVs come from world axes carries a directional texture across two of its
+  four long faces. Swap the UVs of those faces so v always runs along the longest axis.
 
 ## Measuring before judging
 
