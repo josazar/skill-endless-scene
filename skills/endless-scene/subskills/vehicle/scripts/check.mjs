@@ -258,6 +258,15 @@ if (D.shaders) {
   }
 }
 
+// --- the parts kit: the example wagon builds and passes its own checks ------------------------------------------
+{
+  const { spawnSync } = await import('node:child_process'), os = await import('node:os');
+  const kitDir = path.join(path.dirname(new URL(import.meta.url).pathname), 'parts'), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'parts-'));
+  const r = spawnSync(process.execPath, [path.join(kitDir, 'build.mjs'), path.join(kitDir, 'example-wagon'), tmp], { encoding: 'utf8' });
+  ok(r.status === 0, 'parts kit: the example wagon builds and passes its checks' + (r.status ? '\n' + r.stdout : ''));
+  fs.rmSync(tmp, { recursive: true, force: true });
+}
+
 // --- final: nothing temporary left in the skill -------------------------------------------------------------------
 if (final) {
   const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');

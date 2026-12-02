@@ -21,3 +21,8 @@ on Play captures from the three reference angles.
    Pass: the agent draws the overlay with the glass outlines before editing, moves the pane ends and rows onto the
    reference (black frames and pillars between panes), and rebuilds only the cabin with `emit --only` (remove,
    rebuild, finish), not the whole car; look-only changes go in as minimal document edits.
+7. **"Build this stagecoach in Spline"** + a side and a rear elevation of a horse-drawn coach.
+   Pass: the agent takes the parts kit, not the station table; a parts list with a motion role per mesh comes first;
+   `build.mjs` and `audit.py` pass before any send (no floating part, no part sunk into another outside `JOINTS`,
+   the front wheels clear the body at the lock it reports); the side view blended over the reference before the
+   first send; one `run_code` per part file, then `99-finish.js`; wheels spin about their hubs.

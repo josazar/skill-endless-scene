@@ -1,9 +1,11 @@
 <!-- sub-skill of endless-scene: read ../../SKILL.md first (shared rules, build order) -->
-# Sub-skill: vehicle (a procedural car for the road)
+# Sub-skill: vehicle (a procedural car, carriage or cart for the road)
 
 **Use for**: a car, coupe, GT or concept vehicle in the scene, built from a reference sheet as editable custom meshes
-with brushed-metal, glass and lamp shaders. **Status**: the car build is verified on its own (studio scene, Play);
-placing it on the moving road is written from the conventions below and not yet verified end to end.
+with brushed-metal, glass and lamp shaders; or a vehicle built part by part (a horse-drawn coach, a cart, a wagon, a
+sled) with the parts kit below, `references/parts-kit.md`. **Status**: the car build is verified on its own (studio
+scene, Play); a stagecoach built with the parts kit is verified on a moving road in Play, pulled by the animal
+sub-skill's horses; placing a car on the moving road is written from the conventions below and not yet verified.
 
 ## On the road
 
@@ -51,6 +53,16 @@ may prefix them (`3d_run_code`). Load the MCP's guides first: `load_skill` "auth
 | `scripts/lib.mjs`, `shaders.mjs`, `drive.mjs` | geometry, shader document, drive module (the recipes and document contain this code) |
 | `references/design-format.md` | every field of a design, how to measure it, the shader look |
 | `references/findings.md` | why: what was measured, the traps behind the rules below |
+| `scripts/parts/`, `references/parts-kit.md` | a vehicle built part by part (carriage, cart, wagon): kit, example, build, preview, audit |
+
+## Not a car? Build it part by part
+
+A carriage, a cart, a wagon or a sled has no body loft: it is an open running gear, spoked wheels, springs and a box,
+each part visible. Use the parts kit (`references/parts-kit.md`): a parts list with a motion role per mesh, hard points
+in `hardpoints.js`, one part file per assembly, then `node scripts/parts/build.mjs <design> <out> --origin x,y,z`
+(recipes, offline check), `preview.py` (fit the side view over the reference, look from the top too) and `audit.py`
+(nothing floats, nothing sinks, the steered set clears the body at full lock). Start from `scripts/parts/example-wagon`.
+Send each recipe as one `run_code` call, then `99-finish.js`, then set the pivots by hand (below, "A car that drives").
 
 ## The one idea: numbers first, mesh second
 

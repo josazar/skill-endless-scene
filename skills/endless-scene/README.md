@@ -16,7 +16,7 @@ look itself is still judged in the live preview.
 | Sub-skill | Builds | State |
 |---|---|---|
 | [road](subskills/road/SUBSKILL.md) | an endless street or highway under a parked car, straight or with S-bends, with a vehicle anchor | verified in Play |
-| [vehicle](subskills/vehicle/SUBSKILL.md) | a procedural car from a reference sheet, with brushed-metal, glass and LED shaders, on the road | car verified; on the road: early |
+| [vehicle](subskills/vehicle/SUBSKILL.md) | a procedural car from a reference sheet, with brushed-metal, glass and LED shaders, or a carriage, cart or wagon built part by part, on the road | car verified; carriage verified on the road in Play; car on the road: early |
 | [animal](subskills/animal/SUBSKILL.md) | a horse or any four-legged GLB rigged in Blender, walking, trotting and galloping at the ride's speed, hooves locked on the ground | rig and gait verified in Play; on the treadmill: early |
 | [ride](subskills/ride/SUBSKILL.md) | a treadmill landscape for a rider or runner: path, scrolling banks, dressing, a speed table | method verified; scripts checked offline |
 | [horizon](subskills/horizon/SUBSKILL.md) | skylines, ranges and skies as textured cards that turn with the road | method verified; scripts checked offline |
@@ -35,6 +35,10 @@ look itself is still judged in the live preview.
 <tr>
 <td width="50%"><img src="examples/ride-windmill.jpg" alt="A felt cyclist with a lantern riding an endless knitted path toward a glowing windmill at night, speed lines at the rush"></td>
 <td><b>An endless ride.</b> A cut-out rider made of sprites pedals down a treadmill path. The knitted banks recycle under the fog, the windmill stays put, and speed lines come in with every rush. The demo the ride, sprites, horizon and speed-fx sub-skills were drawn from, captured in the live preview.<br><br><b>Prompt:</b> <i>"Build an endless ride: a cyclist on a winding path through soft hills toward a windmill at dusk, chase camera, and make it feel fast."</i></td>
+</tr>
+<tr>
+<td width="50%"><img src="examples/stagecoach-cliff-road.jpg" alt="A black-and-gold stagecoach with lit lanterns and a horse team racing along a cliff-top road at sunset, a dry-stone wall and flowering grass on the left, the sea and a tidal abbey on the horizon"></td>
+<td><b>A stagecoach on an endless cliff road.</b> Three sub-skills in one scene. The <a href="subskills/road/SUBSKILL.md">road</a>: its sections are parked once and the shader slides them past the coach, which never moves. The <a href="subskills/vehicle/SUBSKILL.md">vehicle</a>: the coach is built part by part with its parts kit (133 editable meshes, spoked wheels, springs, lanterns, luggage), fitted to the reference offline. The <a href="subskills/animal/SUBSKILL.md">animal</a>: the pair gallops with the coach's speed. Shadows of the coach and the hooves are painted on the road, the low sun is mirrored in the lacquer, and a judge agent compared every render with the target image. 12 to 13 ms a frame, measured in the live preview.<br><br><b>Prompt:</b> <i>"Here is my target image: a black-and-gold stagecoach racing along a cliff road at sunset, the sea below and an abbey on the horizon. Make it an endless scene: a coastal road that never ends between a dry-stone wall and flowering grass, a procedural coach with lit lanterns and luggage on the roof, two horses that trot and gallop with its speed, and a low sun the lacquer reflects. Keep comparing each render with the target until it holds up."</i></td>
 </tr>
 <tr>
 <td width="50%"><img src="examples/horse-team-play.jpg" alt="Four frames of a harnessed pair of draught horses pulling a lantern-lit coach at dusk: walk, trot and two moments of the gallop"></td>

@@ -21,7 +21,7 @@ Read only the ones the scene needs. Each one is a `SUBSKILL.md` in `subskills/<n
 | Sub-skill | Builds | Read when |
 |---|---|---|
 | [road](subskills/road/SUBSKILL.md) | a pool of street sections on one periodic curve, a vehicle anchor, a tracking camera | a car, a highway, a city street, a viaduct |
-| [vehicle](subskills/vehicle/SUBSKILL.md) | a procedural car from a reference sheet (editable meshes, metal and glass shaders) on the road's vehicle anchor | the hero is a car: build it before the road |
+| [vehicle](subskills/vehicle/SUBSKILL.md) | a procedural car from a reference sheet (editable meshes, metal and glass shaders), or a carriage, cart or wagon built part by part, on the road's vehicle anchor | the hero is a car or a carriage: build it before the road |
 | [animal](subskills/animal/SUBSKILL.md) | a four-legged GLB (horse, pony, deer) rigged in Blender, walking, trotting and galloping at the ride's speed with no hoof sliding | the hero is an animal, or animals pull the vehicle |
 | [ride](subskills/ride/SUBSKILL.md) | a treadmill landscape: road strip, side banks, dressing parented to scrolling pieces, a speed table | a rider, a runner, a path through hills or a meadow, any non-street world |
 | [horizon](subskills/horizon/SUBSKILL.md) | far layers: a panorama or sky texture on a card, a landmark, fog that ends in the card's colour | anything far: skyline, mountains, sky, moon |
