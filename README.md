@@ -2,7 +2,7 @@
 
 A 3D design and 3D animation skill for Claude Code, Codex and Gemini CLI (any agent that reads `SKILL.md`).
 
-![A twin-engine racer with exhaust fire skimming the sand of a red desert canyon toward a natural arch and mesas, directed by the scene-director skill and captured in the live preview](skills/endless-scene/examples/twin-engine-racer-canyon.jpg)
+![A twin-engine racer skimming a jungle river under limestone karst peaks, with its racing interface: lap 1/3, lap time, best lap, a course gauge from canyon to river, altitude, turbine and speed; directed by the scene-director skill and captured in the live preview](skills/endless-scene/examples/twin-engine-racer-hud.jpg)
 
 ![Endless Road: a brushed-steel GT sliding through a bend of an endless garden boulevard at 117 km/h, with speed lines, built from code](skills/endless-scene/examples/gt-endless-boulevard.jpg)
 
