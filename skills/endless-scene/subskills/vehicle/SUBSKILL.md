@@ -110,11 +110,17 @@ a pane, a pod or a shut line is a range of `x` and `s`: ranges, not new geometry
 2. **Custom shader materials get no environment reflections** (a metallic one reads black): the shaders reflect a
    baked studio (`look.studio`, `look.env`); `lights = false` on a node material drops that too. With PBR paint set
    `studio.hdriLighting: false` (the HDRI tints custom materials) and a low `studio.key` (~0.15, or the upper flanks
-   blow out); give wheel metals `look.metals`.
+   blow out); give wheel metals `look.metals`. In a scene with its own sky (a road, a track), draw the reflection in
+   the emissive from that sky: reflected view vector, sky above the horizon, ground below, roughness blur, Schlick
+   Fresnel, a capped sun glint; metallic paint is a clearcoat tinted by the paint (findings, Reflections in a
+   scene). Build it after the block whose uniforms it reads, and ship it as variants whose first is the previous
+   build exactly, for A/B in Play.
 3. **Captures**: closer than ~150 units a private capture clips near surfaces (a tyre looked shredded); about 8
    captures per task, then refused for a while.
 4. **DSL quirks**: `color()` on a part linked to a material asset recolours the asset (tint with `updateMaterial`
-   and restore); a read in the same call as a write sees the scene before it; `o.visible` stays stale after `show()`.
+   and restore); a read in the same call as a write sees the scene before it; `o.visible` stays stale after `show()`;
+   `getTexture` returns nothing once a custom material replaced the original: keep the handle from the first build
+   for every rebuild (lab hooks included).
 5. **Studio**: a seamless floor needs `studio.fog`; keep the key high (`keyPos`); `contactShadow` grounds the car.
 6. **Keep the gasket and the liners**: shut lines read only over the black skin under the panels; liners close the
    view into the body through the arches.
@@ -161,4 +167,6 @@ like wood grain -> lower `brush` frequencies. Car floats -> `contactShadow`. Int
 driving -> a shader reads `positionWorld` (use `positionLocal`). Spins on the spot -> lower `drive.grip`. A fitting slides on the
 body when it bounces -> it is meshed or grouped with the axles (tags). Slower only while moving -> shadow-casting
 point lights. Wood grain or brushing runs across a beam -> its UVs follow world axes, not its length. "Loop budget
-exceeded" -> rule 1. Part in the wrong colour after a test -> rule 4.
+exceeded" -> rule 1. Part in the wrong colour after a test -> rule 4. A flap or plate reads as a line, a plank or
+a black face from one camera, or the pair of them is not symmetric -> parts kit, flat parts and pairs. A towed sled or
+trailer swings when the reference shows it following rigidly -> parts kit, towed body.

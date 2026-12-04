@@ -56,6 +56,9 @@ came to 133 meshes, 34k vertices and 16 shared materials, fitted to its referenc
 - `mirZ(m)` mirrors a mesh to the other side (winding fixed); `join(a, b)` merges two.
 - **A map `T` passed to a helper must be a rotation** (determinant +1): swapping two axes builds the part inside out.
   The build fails closed meshes with a negative volume; an open one shows dark from outside.
+- **Parts that come in pairs are mirrored** (`mirZ`) unless the brief says otherwise: two engines' flaps, two doors'
+  handles, two fenders. A three-quarter reference cannot tell "same direction" from "mirrored" for a few degrees of
+  roll; ask once when it is ambiguous. Five rounds were built the wrong way on a twin-engine racer.
 
 ## Traps of the run_code sandbox (each cost a round trip)
 
@@ -67,6 +70,13 @@ came to 133 meshes, 34k vertices and 16 shared materials, fitted to its referenc
 - **Nothing persists between two calls** (`globalThis` is reset): each recipe carries the kit and the hard points.
 - **A read in the call that writes sees the scene before it**: read back in the next call.
 - **`updateMaterial(name, { layers: [...] })` restyles every linked mesh at once**; each layer entry needs its `type`.
+- **Replacing meshes that keep their names**: in one call, `moveInto(group, newId, { before: oldId })` for each new
+  mesh, then remove the old ids. The tree order is kept and the children land at local 0,0,0. While both exist the
+  result warns of co-located duplicates (z-fighting): expected. Select by id right before each action; another agent
+  in the same file moves the selection.
+- **A recipe over about 40 KB**: strip comments and blank space with a string-aware minifier, never by cutting
+  "unused" helpers by name (a helper passed as a value looks unused and the recipe then fails), and check the minified
+  recipe against the build's `meshes.json` with a stub of the DSL before sending.
 
 ## Materials
 
@@ -77,6 +87,16 @@ brass and lacquer need something to reflect: under a low sun they read flat unti
 highlight on them. Judge leather and animal coats in the closest shot: one roughness for a whole generated mesh
 turns plastic up close.
 
+## Flat parts: check them from every delivery camera
+
+A plate, a flap, a lid or a fin that looks right in the side view can be edge-on (a line) from the hero camera, or
+show its unlit underside to a low one. Before sending, project each flat part offline from every camera the scene
+will use: its visible fraction and the cosine between its normal and the view ray (under ~0.15 it reads edge-on; a
+negative one shows the underside). Its tilt on the reference is pinned by a ratio, not an angle: the visible top-face
+depth over its length, measured on the reference and on the capture from the same view, plus its long edges against
+the body axis (parallel or not tells a pitch from a roll). A flat part on a round body sits tangent to it with a
+small even gap on struts or brackets; rolled about one edge, its far edge stands high like a panel on poles.
+
 ## On a moving scene
 
 - A vehicle with no shadow under it floats, however good the model: check contact and cast shadows in the first Play
@@ -84,3 +104,9 @@ turns plastic up close.
   the boxes and wheel discs of the build, met by the ray from the ground point toward the sun.
 - Moving many objects every frame is costly in Play; a vehicle that stands still while the world slides past it
   (an endless road) animates its springs and wheels in its materials instead.
+- **A towed body (a sled behind engines, a trailer, a cart behind a team): choose the model from the reference's
+  motion first.** A trailer swings out in turns and trails under drag; a rigid tow follows at the cable length with
+  a small lag (place it kinematically at a sprung length along a heading pulled toward the leader's at a rate `k`:
+  steady lag is about yaw rate / `k`). Simulate launch, a full-lock turn, a slalom and hard braking offline and print
+  the distance range, stop hits and heading offset before sending; braking is the phase that breaks a pulled-only
+  model (the body overruns, then spins). A swinging model built before watching the reference cost a full round.

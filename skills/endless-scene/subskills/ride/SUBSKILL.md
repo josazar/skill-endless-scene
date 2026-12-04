@@ -56,7 +56,7 @@ the hero's drift (tracks, dust) reads the same `wander` table at ride time.
    vertices per vertex; split a heavy piece into its own call. `remove()` on an empty selection throws.
 7. **Double-sided blades with baked normals go black** where the normal faces away from the eye (a sheen term turns
    NaN): the tufts here are lit with an up normal and no sheen.
-8. **Rush moves the camera too**: closer, a little lower, a slight downward look, banking into turns, a shake
+8. **Rush moves the camera too**: farther back (never closer: the hero would cover the frame), a little lower, a slight downward look, banking into turns, a shake
    ([speed-fx](../speed-fx/SUBSKILL.md)). Keep the landmark in frame at the rush pose.
 
 ## Verify

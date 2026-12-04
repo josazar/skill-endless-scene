@@ -19,6 +19,7 @@ bad({ grain: { cell: 1 } }, /temporal AA/);
 bad({ cuts: { pivot: [0, 34, -171], punch: 8 } }, /swells/);
 bad({ lines: { focus: [0, 60, -1100], clear: [0, 18, -171], skyTop: 0.95 } }, /skyTop/);
 bad({ camera: { rushDrop: 80 } }, /under the road/);
+bad({ camera: { rushCloser: 10 } }, /pull back/);
 bad({ lines: { focus: [0, 60, 100], clear: [0, 18, -171] } }, /in front of the camera/);
 bad({ cuts: { pivot: [0, 34, -171], hold: [0.2, 0.3] } }, /outlast the swing/);
 

@@ -49,6 +49,15 @@ only turns with the heading and drifts a bounded amount sideways, so it stays le
    `maxYaw` and re-plan.
 6. **With the road sub-skill**, its document already turns the `Horizon Gardens` group with the track: compose with
    `--merge` onto its `ride.html`, keep `follow` at 0, and parent the card into that group by handle in a later call.
+7. **Card feet**: below its bottom edge a clamped texture repeats the last row, so a colour taken per column streaks
+   vertically (a pale striped band under trees). Fade the foot toward a blurred band (a high mip of the bottom rows)
+   or the fog colour, and keep the card's base near the horizon (15-35 m above the ground worked; 40-70 m showed
+   the feet over open ground).
+8. **Changing sets (two biomes, day and night) on alpha-tested cards: move them, never fade alpha.** Under
+   `alphaTest` an alpha fade is a hard edge sweeping across the screen; it read as a crop, worse than the hard swap.
+   The leaving set sinks until its top is under the horizon, the arriving one rises out of the haze (mixed toward the
+   fog by the sink left), the higher set draws over the lower, and the switch weight is read along each view ray
+   (~300 m out) so the new set appears straight ahead first. Keep a switch back to the old swap for A/B.
 
 ## Verify
 
