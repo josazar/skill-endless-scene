@@ -79,7 +79,7 @@ KIT.part('speedFx', async (kit) => {
     const push = C.push[0] * 0.5 * (1 - Math.cos(2 * Math.PI * now / C.push[1]));
     const base = CFG.camera.eye.map((v, i) => v + dir[i] / dl * push);
     const eye = swing(base, cine.yaw), aim = swing(CFG.camera.aim, cine.yaw);
-    // rush pose: lower, closer, looking a little down; a shake that grows with the rush
+    // rush pose: farther back (rushCloser <= 0), a little lower, looking a little down; a shake that grows with the rush
     const sh = rush * C.shake * (Math.sin(now * 23.1) + 0.6 * Math.sin(now * 37.7 + 1));
     const side = rush * C.shake * 0.7 * Math.sin(now * 29.3);
     eye[1] += -C.rushDrop * rush + sh;

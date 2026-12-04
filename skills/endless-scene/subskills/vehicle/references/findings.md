@@ -91,6 +91,16 @@ recipes and an offline check.
 - **Custom materials get no environment reflections**: a metallic one reads black. The paint reflects a studio
   baked into a half-float texture (WebGPU does not filter 32-bit float textures), sampled through its mip chain as
   the material's `envNode`. `lights = false` drops that environment too; tame highlights with the lights.
+- **Reflections in a scene** (measured on a hover racer in a desert-to-river track, 2026-12): a custom node
+  material (`createCustomMaterial`) gets no environment map, so steel and lacquer showed no reflection at all. The
+  fix draws it in the emissive: the reflected view vector feeds the scene's own sky function above the horizon, a
+  ground colour (the current biome) below, a soft band at the horizon; roughness blurs it toward the hemisphere
+  average; Schlick Fresnel weights it; a GGX sun glint in the sun colour, capped, adds the highlight. Metallic paint
+  is a clearcoat whose F0 is tinted by the paint colour (tint share ~0.6, gain ~1.8), masked off where the paint's
+  chroma is low (chips, bare metal, rust) and where dirt lies. Steel bands then mirrored the sky (blue over the
+  river), the paint got a sheen. Shipped as variants R0 (the previous build exactly) to R3 for A/B in Play; the
+  material is built after the sky and biome block, whose uniforms it reads. Its lab hook first failed: `getTexture`
+  on a part whose original material was replaced returns nothing, so the first build keeps the texture handle.
 - **The HDRI's scene lighting reaches custom materials** as a coloured ambient (a tail turned cyan), though its
   reflections do not: `studio.hdriLighting: false`, and `look.metals` for Spline's own metal parts, which go dull
   without it. Found by swapping the suspect material between frames of one Play run, after three guesses.
@@ -112,7 +122,9 @@ recipes and an offline check.
   for a 2.5 cm arch gap). Bump stops lift the body by whatever exceeds each wheel's travel (80 % of the tightest
   clearance); pitch and roll are capped (1.2 and 2 degrees). Check animated parts against the static clearances.
 - **Chase camera.** Easing the camera's world position lets a fast car catch it up and leave the frame; easing the
-  orbit offset around the car keeps the framing.
+  orbit offset around the car keeps the framing. At speed, pull the camera back, not in: a chase camera that came
+  closer and lower at speed let a 10 m vehicle cover the frame (rest 21 m behind and 3.6 m up, full speed 24 m
+  behind and 3.4 m up, 2 m to the side for a three-quarter read worked). Lines, shake and parallax sell the speed.
 - **Verification.** No key can be pressed over the bridge: an autopilot hook (`window.GT_AUTO`) drives it, the groups
   are read back, and a person confirms keys, drag orbit and sound. A frame taken the instant the car stops shows the
   camera still easing: measure, or wait 0.8 s.

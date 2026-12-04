@@ -13,14 +13,14 @@ shadows, tufts at the verge: rule 5 of the main skill). Effects amplify it; they
 
 1. In `scene.json`, `speedFx`: `lines` (`focus` = the road's vanishing point in world units, `clear` = the hero, kept
    free of strands; `strands`, `fps`, `skyTop`, colours), `grain` (`cell` >= 2 px, `fps`, `vignette`), `camera`
-   (`push` [amount, period s], `rushDrop`, `rushCloser`, `rushPitch` degrees, `bank`, `rushBank`, `shake`), `cuts`
+   (`push` [amount, period s], `rushDrop`, `rushCloser` (negative pulls back: rule 8), `rushPitch` degrees, `bank`, `rushBank`, `shake`), `cuts`
    (`pivot` = the hero, `side` radians, `dur`, `punch`, `auto`, `gap`, `hold`). `false` turns `lines` or `grain` off.
 2. `node scripts/compose.mjs scene.json out/` writes `speedFx-screens` (`Speed Lines` and `Film Grain`: huge quads at
    the origin, never culled, moved onto the screen in the vertex stage) and the document part, which drives the
    camera named in `camera.name`. Put speed-fx last: it reads the heading and drift the ride part sets. On a road
    scene, compose with `--merge` onto the road's `ride.html` and set the road's `cameraPush` to 0: one script only
    may move the camera.
-3. Everything reads the shared clock: lines appear as the rush builds, the camera drops and closes in, and fast cuts
+3. Everything reads the shared clock: lines appear as the rush builds, the camera pulls back and drops a little, and fast cuts
    only happen during a rush. `window.KIT_CUT(-1 | 0 | 1)` cuts by hand (left, behind, right).
 
 ## The effects, cheapest first
@@ -28,7 +28,7 @@ shadows, tufts at the verge: rule 5 of the main skill). Effects amplify it; they
 | Effect | How | Numbers that worked |
 |---|---|---|
 | Camera push | ease the camera along its view axis and back over a long cycle | 0.34 m over 14 s on a car shot |
-| Rush pose | at rush: closer, lower, a small downward look, banking into turns | ~4 units lower, 10 closer, 1.5 deg down |
+| Rush pose | at rush: farther back, barely lower, a small downward look, banking into turns | 15 units back, 4 lower, 1.5 deg down; rule 8 |
 | Speed lines | a screen plane, radial strands from the road's vanishing point, redrawn at a low frame rate | none over the hero or the sky band, out of the top 40 % of the frame |
 | Near-prop streak | in the vertex stage, stretch the trailing half of props near the lens along the travel, scaled by rush and nearness | stretch capped at x2.4, `smoothstep(far, near, distance to camera)` |
 | Speed particles | a few hundred quads wrapped in the vertex shader, one depth per quad so it stays whole | ~320 quads |
@@ -62,6 +62,11 @@ add the stretch to that material's `positionNode` through `placed()`, and keep t
 6. **Depth of field**: Spline's post-processing DOF blurred the whole frame evenly in tests (its focus units are not
    world units). Fake it per layer (a softer far card, a blurred near streak) until measured.
 7. **Every effect reads the shared clock** (speed table, `rush`), so all of them rise and fall together.
+8. **A chase camera pulls back with speed, never in.** Closer and lower at speed made the hero cover the frame (seen on
+   a racer); lines, shake and parallax sell the speed instead. The camera's fov cannot be set
+   through the bridge, so speed reads through position only. Tested on a ~10 m hero: rest 21 m behind and 3.6 m up,
+   full speed 24 m behind and 3.4 m up, 2 m to the side for a three-quarter read. Judge it from the chase camera at
+   cruise and at full speed, not from a side view.
 
 ## Verify
 

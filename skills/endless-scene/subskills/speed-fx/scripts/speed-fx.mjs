@@ -5,7 +5,7 @@ import { hex, num, source, vec3 } from '../../../scripts/lib.mjs';
 const DEFAULTS = {
   lines: { strands: 110, fps: 12, focus: [0, 60, -1100], clear: [0, 18, -171], clearRadius: 0.4, skyTop: 0.4, base: 0.06, color: '#fff3df', edge: '#5f8f92' },
   grain: { cell: 2, fps: 12, amount: 1, vignette: 0.22, light: '#f3e2c0', dark: '#0a2226' },
-  camera: { push: [0, 14], rushDrop: 4, rushCloser: 10, rushPitch: 1.5, bank: 0.15, rushBank: 0.35, shake: 0.35 },
+  camera: { push: [0, 14], rushDrop: 4, rushCloser: -15, rushPitch: 1.5, bank: 0.15, rushBank: 0.35, shake: 0.35 },
   cuts: { auto: true, pivot: [0, 34, -171], side: 0.26, dur: 0.45, slowDur: 1.4, fastRush: 0.6, punch: 2.5, gap: [5, 9], hold: [1.5, 2.5] },
 };
 
@@ -35,7 +35,8 @@ export function validate(f, scene) {
   assert(C && X, 'speedFx.camera and speedFx.cuts drive the camera: keep them (set cuts.auto false for no cuts)');
   assert(Array.isArray(C.push) && C.push.length === 2 && C.push[1] > 0, 'speedFx.camera.push: [amount, period s]');
   num(C.rushPitch, 0, 6, 'speedFx.camera.rushPitch (degrees; more and the landmark leaves the frame)');
-  for (const k of ['rushDrop', 'rushCloser', 'bank', 'rushBank', 'shake']) num(C[k], 0, 1e4, 'speedFx.camera.' + k);
+  for (const k of ['rushDrop', 'bank', 'rushBank', 'shake']) num(C[k], 0, 1e4, 'speedFx.camera.' + k);
+  num(C.rushCloser, -1e4, 0, 'speedFx.camera.rushCloser (<= 0: a chase camera that closes in at speed lets the hero cover the frame; pull back)');
   assert(C.rushDrop < cam.eye[1] - (scene.ride ? scene.ride.roadY : 0), 'speedFx.camera.rushDrop would put the camera under the road');
   vec3(X.pivot, 'speedFx.cuts.pivot'); num(X.side, 0, 1.2, 'speedFx.cuts.side (radians)'); num(X.dur, 0.15, 2, 'speedFx.cuts.dur');
   num(X.slowDur, X.dur, 5, 'speedFx.cuts.slowDur'); num(X.fastRush, 0, 1, 'speedFx.cuts.fastRush');
