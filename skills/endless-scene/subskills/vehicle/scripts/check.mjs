@@ -17,6 +17,30 @@ const ok = (cond, msg) => { if (!cond) { fails++; console.log('FAIL ' + msg); } 
 const D = L.deepFreeze(JSON.parse(fs.readFileSync(designFile, 'utf8')));
 const range = (a, b, n) => Array.from({ length: n + 1 }, (_, i) => a + (b - a) * i / n);
 
+// Exercise the exact recipe sent to the editor, including two parts sharing an edge.
+{
+  const source = fs.readFileSync(new URL('./probe-surface.js', import.meta.url), 'utf8');
+  const run = new Function('probe', 'getGeometry', 'report', source);
+  const section = { point: [0, 0, 0], owner: 'skin' };
+  const probe = { meshes: ['lining', 'skin'], towardView: [0, 2, 0], reach: 3, tolerance: 0.02,
+    samples: [section, { point: [4, 0, 0] }] };
+  function measure(liningHeight) {
+    let rows;
+    run(probe, (id, opts) => {
+      if (opts.space !== 'world') throw Error('Body sections require world coordinates');
+      const y = id === 'skin' ? 0 : liningHeight;
+      return { name: id, vertices: [-1,y,-1, 1,y,-1, 1,y,1, -1,y,1], indices: [0,1,2, 0,2,3] };
+    }, result => { rows = result; });
+    return rows;
+  }
+  const [clean, outside] = measure(-1);
+  ok(clean.status === 'hit' && clean.hits[1]?.offset === -1 && outside.status === 'miss',
+    'surface probe resolves a recessed lining, a shared triangle edge and a miss');
+  const [crossed] = measure(0.5);
+  ok(crossed.status === 'wrong owner' && crossed.hits[0].offset === 0.5 &&
+    measure(-0.01)[0].status === 'close surfaces', 'surface probe detects a protruding or nearly coincident lining');
+}
+
 // --- the interpolation never bulges: between two stations, every column stays within their values ------------
 for (const [tabName, tab] of [['body', D.body], ['cabin', D.cabin]]) {
   const T = L.stationTable(tab);

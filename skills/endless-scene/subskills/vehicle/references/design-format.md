@@ -118,3 +118,22 @@ The section is cut from its lower edge up to the opening's height at each x: an 
 `radius + clearance` around the hub; a spat is flat at `height` with rounded ends. Normals stay those of the
 uncut surface, so the cut edge keeps the panel's shading. The tyre must clear an arch at full steering lock
 (checked at 28 degrees) and stay at least 8 mm inside the skin under a spat.
+
+## A car that drives (optional `drive` block)
+
+Add `"drive": {}` (fields in design-format) and re-emit: `finish` builds wheel groups (`Hub`, `Spin`) and the body
+group, and the document gains a Drive button (WASD or arrows, Space brake, R reset, M mute, Esc stop), a sprung
+body with bump stops, an orbit/chase camera and an engine sound. The document is the camera's only driver: leave
+`playControls` off. Over the bridge no key can be pressed: set `window.GT_AUTO = { throttle, steer, hand }` from a
+temporary script, read the groups back with `findObjectByName`, grab frames, remove the script; then ask the user
+to confirm steering, drag orbit and sound.
+
+Adding motion to a vehicle built by hand, or one whose axle turns as a whole (a cart, a carriage, a trailer):
+
+- **Tag every part before modelling**: sprung (rides with the body), unsprung (stays with the axles) or steered.
+  One mesh, one tag; regroup by tag. A plate bolted to the body but meshed with an axle part slides on the body.
+- **Give each moving group its pivot explicitly**: move the group to the pivot (axle centre, kingpin), then set its
+  children back to their local offsets. A whole axle turning on a kingpin is one group, bolts and springs included;
+  wheels outside it are rotated about the kingpin in code and take rotation (0, steer, -spin).
+- **Measure what the drive reaches**: drag caps the speed below `topSpeed`; read speed, yaw and wheel angle from an
+  autopilot run. Measure the frame time parked and moving: they differ (findings, Driving).

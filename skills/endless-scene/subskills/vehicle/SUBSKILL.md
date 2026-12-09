@@ -52,7 +52,8 @@ may prefix them (`3d_run_code`). Load the MCP's guides first: `load_skill` "auth
 | `scripts/overlay.mjs`, `overlay_png.py` | the design's lines and glass over the reference (SVG, or PNG with `--crop`/`--zoom`) |
 | `scripts/lib.mjs`, `shaders.mjs`, `drive.mjs` | geometry, shader document, drive module (the recipes and document contain this code) |
 | `references/design-format.md` | every field of a design, how to measure it, the shader look |
-| `references/findings.md` | why: what was measured, the traps behind the rules below |
+| [Panel repairs](references/panel-repairs.md) and [surface probe](scripts/probe-surface.js) | locate intersecting skins in the live file, repair the joint and verify an optimisation |
+| [Findings and troubleshooting](references/findings.md) | measurements, symptoms and remedies |
 | `scripts/parts/`, `references/parts-kit.md` | a vehicle built part by part (carriage, cart, wagon): kit, example, build, preview, audit |
 
 ## Not a car? Build it part by part
@@ -101,7 +102,7 @@ a pane, a pod or a shut line is a range of `x` and `s`: ranges, not new geometry
   views in one run, have the document move the camera and grab its own canvas.
 - **Measure before changing**: a shape the side overlay already matches is wrong in plan or section: crop the
   reference's three-quarter view and name each flat facet before touching a station. A surface that looks wrong:
-  tint the suspect part to find which one is really visible before tuning it.
+  use the [panel repair procedure](references/panel-repairs.md) on the live geometry. On a hand-edited car, preserve its current hierarchy, camera, controls and shader bindings. The generated partial finish also rebuilds the studio and camera.
 
 ## Rules that cost a round trip each time they were missed
 
@@ -117,8 +118,7 @@ a pane, a pod or a shut line is a range of `x` and `s`: ranges, not new geometry
    build exactly, for A/B in Play.
 3. **Captures**: closer than ~150 units a private capture clips near surfaces (a tyre looked shredded); about 8
    captures per task, then refused for a while.
-4. **DSL quirks**: `color()` on a part linked to a material asset recolours the asset (tint with `updateMaterial`
-   and restore); a read in the same call as a write sees the scene before it; `o.visible` stays stale after `show()`;
+4. **DSL quirks**: `color()` on a part linked to a material asset recolours the asset (assign a temporary material to the individual mesh, then restore its original binding); a read in the same call as a write sees the scene before it; `o.visible` stays stale after `show()`;
    `getTexture` returns nothing once a custom material replaced the original: keep the handle from the first build
    for every rebuild (lab hooks included).
 5. **Studio**: a seamless floor needs `studio.fog`; keep the key high (`keyPos`); `contactShadow` grounds the car.
@@ -135,38 +135,7 @@ a pane, a pod or a shut line is a range of `x` and `s`: ranges, not new geometry
 10. **New features get a check**: a folded pod that could sink into the body, a lamp or bezel outside its end face.
     Mutation-test each new check once (inject the bug, see it fail).
 
-## A car that drives (optional `drive` block)
+## Driving and troubleshooting
 
-Add `"drive": {}` (fields in design-format) and re-emit: `finish` builds wheel groups (`Hub`, `Spin`) and the body
-group, and the document gains a Drive button (WASD or arrows, Space brake, R reset, M mute, Esc stop), a sprung
-body with bump stops, an orbit/chase camera and an engine sound. The document is the camera's only driver: leave
-`playControls` off. Over the bridge no key can be pressed: set `window.GT_AUTO = { throttle, steer, hand }` from a
-temporary script, read the groups back with `findObjectByName`, grab frames, remove the script; then ask the user
-to confirm steering, drag orbit and sound.
-
-Adding motion to a vehicle built by hand, or one whose axle turns as a whole (a cart, a carriage, a trailer):
-
-- **Tag every part before modelling**: sprung (rides with the body), unsprung (stays with the axles) or steered.
-  One mesh, one tag; regroup by tag. A plate bolted to the body but meshed with an axle part slides on the body.
-- **Give each moving group its pivot explicitly**: move the group to the pivot (axle centre, kingpin), then set its
-  children back to their local offsets. A whole axle turning on a kingpin is one group, bolts and springs included;
-  wheels outside it are rotated about the kingpin in code and take rotation (0, steer, -spin).
-- **Measure what the drive reaches**: drag caps the speed below `topSpeed`; read speed, yaw and wheel angle from an
-  autopilot run. Measure the frame time parked and moving: they differ (findings, Driving).
-
-## When it goes wrong
-
-Bulge between stations -> a station row is off (overlay). Tyre through the body -> `halfTrack`/`width` (check). No
-dark lines at doors -> gasket missing or `panels.gap` 0. Car reads black -> rule 2. Glass a black block or absent ->
-`glassSide` parts missing (re-emit) or `glassSide.through` too dark/bright. Cabin reads as a clear bubble -> panes
-wrap the roof edge: start them at `roofEdge+2`, rear glass only between the pillars. Rear reads like a tube ->
-`wrap` the haunch pod and taper the stations behind its crease. Fold shows as a staircase -> re-emit (each row gets
-a crease column). Vents grey -> a lens over an opening (only emissive lamps get one). Wheel lip a whitewall ->
-`contrast` (rule 9). Raised pod does not read -> `flat: true`. Upper flanks white or a cyan tail -> rule 2. Brushing
-like wood grain -> lower `brush` frequencies. Car floats -> `contactShadow`. Interior or shadow left behind while
-driving -> a shader reads `positionWorld` (use `positionLocal`). Spins on the spot -> lower `drive.grip`. A fitting slides on the
-body when it bounces -> it is meshed or grouped with the axles (tags). Slower only while moving -> shadow-casting
-point lights. Wood grain or brushing runs across a beam -> its UVs follow world axes, not its length. "Loop budget
-exceeded" -> rule 1. Part in the wrong colour after a test -> rule 4. A flap or plate reads as a line, a plank or
-a black face from one camera, or the pair of them is not symmetric -> parts kit, flat parts and pairs. A towed sled or
-trailer swings when the reference shows it following rigidly -> parts kit, towed body.
+For a drivable vehicle, add the optional `drive` block and follow the [rig and Play checks](references/design-format.md#a-car-that-drives-optional-drive-block).
+For an existing build, start with the [symptom guide](references/findings.md#when-it-goes-wrong).

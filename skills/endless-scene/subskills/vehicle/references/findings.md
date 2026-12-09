@@ -164,3 +164,20 @@ proportions; judges are useful for materials, light and missing details. Give th
 - One car class is built from this library; the layouts allow others (city car, pickup), none ships yet.
 - Against its reference the example still differs in the wheel face (spokes reach 55 % of the wheel), the windshield
   base (no cowl strip), the interior tone through the glass, a tall rear bumper and a softer nose.
+
+## When it goes wrong
+
+Bulge between stations -> a station row is off (overlay). Tyre through the body -> `halfTrack`/`width` (check). No
+dark lines at doors -> gasket missing or `panels.gap` 0. Car reads black -> rule 2. Glass a black block or absent ->
+`glassSide` parts missing (re-emit) or `glassSide.through` too dark/bright. Cabin reads as a clear bubble -> panes
+wrap the roof edge: start them at `roofEdge+2`, rear glass only between the pillars. Rear reads like a tube ->
+`wrap` the haunch pod and taper the stations behind its crease. Fold shows as a staircase -> re-emit (each row gets
+a crease column). Vents grey -> a lens over an opening (only emissive lamps get one). Wheel lip a whitewall ->
+`contrast` (rule 9). Raised pod does not read -> `flat: true`. Upper flanks white or a cyan tail -> rule 2. Brushing
+like wood grain -> lower `brush` frequencies. Car floats -> `contactShadow`. Interior or shadow left behind while
+driving -> a shader reads `positionWorld` (use `positionLocal`). Spins on the spot -> lower `drive.grip`. A fitting slides on the
+body when it bounces -> it is meshed or grouped with the axles (tags). Slower only while moving -> shadow-casting
+point lights. Wood grain or brushing runs across a beam -> its UVs follow world axes, not its length. "Loop budget
+exceeded" -> rule 1. Part in the wrong colour after a test -> rule 4. A flap or plate reads as a line, a plank or
+a black face from one camera, or the pair of them is not symmetric -> parts kit, flat parts and pairs. A towed sled or
+trailer swings when the reference shows it following rigidly -> parts kit, towed body.
