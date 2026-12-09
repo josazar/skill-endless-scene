@@ -45,9 +45,13 @@ sending anything.
 
 ## Example: a street lamp that lights up
 
-| The lamp, built from a reference picture | Lit in the live preview, in the mist |
-|---|---|
-| ![A utility pole's street lamp in the editor: a gooseneck arm leaving a banded boss, a brace with clamps, a flat rounded head with its lens and photocell, a transformer can with its bushings and drop wire](examples/street-lamp-editor.jpg) | ![Two utility poles in the fog along a wet road, the near street lamp glowing warm with a soft round bloom, the far one fading into the mist](examples/street-lamp-lit-mist.jpg) |
+<table>
+<tr><th>The whole pole, built from a reference picture</th><th>Lit in the live preview, in the mist</th></tr>
+<tr>
+<td align="center"><img src="examples/street-lamp-pole-editor.jpg" width="260" alt="A utility pole in the editor, foot to top: a striped marker sleeve at the foot, a meter box, a service cable in cleats, a transformer can with bushings and a drop wire, a gooseneck street lamp with a brace and a flat head with its lens, a crossarm with braces and glazed insulators"></td>
+<td align="center"><img src="examples/street-lamp-lit-mist.jpg" width="420" alt="Two utility poles in the fog along a wet road, the near street lamp glowing warm with a soft round bloom, the far one fading into the mist"></td>
+</tr>
+</table>
 
 From one reference picture of a roadside utility pole, the agent wrote a parts list first: 27 parts in 7 meshes,
 from the buried foot to the crossarm. It then built each part with the technique that gives its true shape:
@@ -66,8 +70,8 @@ The light is the part the eye goes to. The lens is a separate mesh with an emiss
 contract checked against the editor: 8.2 m up and 2.0 m out from the pole's base. The scene's document draws the
 glow there: a camera-facing quad with a tight warm core and a wide amber skirt
 (`exp(-9 r) * core + exp(-3 r) * skirt`, about 1.7 m across), faded by the fog. The far lamp melts into the mist
-instead of floating in it. The lit frame is from an earlier build of the same pole; the editor close-up is the
-current one.
+instead of floating in it. The lit frame is from an earlier build of the same pole; the editor view is the current
+one.
 
 **Prompt:** *"Model this utility pole with its street lamp from the picture: wooden pole, crossarm with glazed
 insulators, a gooseneck lamp arm with a brace, a transformer can, a meter box and conduit, a striped marker at the
