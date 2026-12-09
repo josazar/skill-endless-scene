@@ -43,7 +43,10 @@ line here when a new one costs a round trip.
 
 - Shared assets: `createMaterial(name, { layers })` with nothing selected, link with `applyMaterial`, restyle with
   `updateMaterial(name, { layers: [...] })`; each layer entry needs its `type`, and a call that gives only the light
-  layer keeps the others. A per-object `color()`, `shading()` or `layer()` detaches the mesh from its asset.
+  layer keeps the others. A per-object `color()` or `shading()` detaches the mesh from its asset, but
+  `layer('texture', ...)` right after `applyMaterial(asset)` does NOT: it writes into the shared asset (two meshes
+  given one asset both wore the last texture). Give the second mesh `createMaterial(newName)` first, then restyle the
+  first by layer id.
 - **Reusing an asset name keeps the old stack** even when the build reports success: give each variant under test
   its own name, then read the material back on the visible meshes (texture-layer ids, UV repeats, bump intensity).
 - **A custom `MeshBasicNodeMaterial` (HTML document, `createCustomMaterial`) reaches the screen unencoded**: its
@@ -68,3 +71,18 @@ line here when a new one costs a round trip.
   "co-located duplicates" warning while both exist is expected.
 - **A custom material hides the mesh's original texture**: once the document replaces the material,
   `spline.getTexture(name)` no longer finds the texture it carried. Read and keep it (on `window`) before the swap.
+- **TSL: a JS number minus a node** (`w - aa`, `T.step(half, 0)`) raises nothing when the material is written; it
+  fails at compile, its draws are skipped every frame, and the failing pipeline still costs about 1 ms. Wrap
+  constants (`T.float(w).sub(aa)`) and have the document report material errors through the beacon.
+- **The `three` handed to `createCustomMaterial` lacks the blend constants** except `AdditiveBlending`:
+  `CustomBlending`, the equations and factors are undefined and WebGPU throws "Invalid blending: undefined" (the road
+  went flat white). Use three's numbers as fallbacks: `CustomBlending ?? 5`, `AddEquation ?? 100`, `OneFactor ?? 201`,
+  `OneMinusSrcAlphaFactor ?? 205`, `ZeroFactor ?? 200`.
+- **A custom material with `fog = false` stands out of the mist** at mid distance: carry the scene's own fog formula.
+  A light that must hold in fog fades by opacity where its wall is gone, never by mixing to a fog colour (tone
+  mapping makes the colours disagree: dark squares on the sky).
+- **A runtime `CustomMesh` is refused above 60 000 vertices** ("too many vertices"): chunk it. Per-vertex data for an
+  unlit card can ride in its normals as `(a, b, 1) / length`, the same length at all four corners, decoded as
+  `n.x / n.z`: a glow card that carried its level in the uvs showed nothing (cause not isolated).
+- **A seamless canvas tile** (`generateTexture`) draws each feature again at the offsets where it crosses an edge:
+  relying on a wrap replay left seams.

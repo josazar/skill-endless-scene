@@ -20,6 +20,8 @@ that has an HTML-content document: `references/play-loop.md`. Images and sound: 
 - Requests that arrive mid-task: answer each in one line, then fold them all into the next send (one atomic edit: an
   edit set sent in several batches shows the user half-applied states). Each HTML edit restarts the user's Play:
   say so.
+- **A terse bug report may be a feature request** ("as soon as I press a key the car takes control" meant: keys
+  should start the drive). Ask one concrete question about the behaviour wanted before reading it as a bug.
 - **"Worse than before"**: keep the previous good document and a revert switch (one setting, or a saved copy of the
   live document), run one 3-way round (initial / previous / new) at dense steps over the area, find the measured
   cause, and say plainly which of our changes caused it.
@@ -64,7 +66,9 @@ document (`references/play-loop.md`); otherwise with captures aimed like the her
 
 1. **Composition and camera**: the hero shot framed first, on placeholders. A chase camera: read how its offset
    changes with speed before tuning anything else; it goes farther (not closer) at speed, or the hero covers the
-   frame. The camera's field of view is not settable through the bridge: dolly and aim instead.
+   frame, and by enough to see: a pull-back on a 0.5 power of the speed share and about 1 m in per g of braking read
+   on screen, where linear and 0.25 m per g did not. The camera's field of view is not settable through the bridge:
+   dolly and aim instead.
 2. **Light, sky and tone**: one key light the sky agrees with; check the black point and clipping.
 3. **Main subject and materials**, judged at close-up: a mesh with volume, casting a shadow. For a built object,
    write the parts list before any geometry (base, structure, mechanism, controls, the one part the eye should
@@ -90,6 +94,11 @@ Running the layers:
 - **Subagents are the bill.** One narrow task per agent, about 60 calls; restart from a `STATE.md` rather than
   resuming a huge context; two or three agents at once at most. Find blocks with `grep -n` and read ranges, never a
   whole document. Images cost per read: contact sheets about 1600 px wide, each read once.
+- **One session per request, once the scene is a live document.** Where the agent can start parallel sessions, give
+  each user request (a prop, an effect, an optimisation pass, a widget) its own fresh session; the main thread keeps
+  the brief and the integration. Save reference images to `refs/` first; each brief carries the live document's
+  size, the local copy that equals it, the other writers, a free lab port, and what done means. Follow-ups go to the
+  session that holds the context. Several writers on one document: `references/play-loop.md`, rule 9.
 - **Settle a shared contract first.** A change everything reads (the track, the terrain, the units) runs alone and
   lands before module agents start; modules derive positions from it, never copy literals.
 - **Check the layout offline before briefing**: each assembly's box against the others and every turned part's

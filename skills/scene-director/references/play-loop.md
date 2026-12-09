@@ -43,4 +43,16 @@ went into open-ended waits, a document that had not booted, and shaders compilin
    value each shader computes, and compare in one frame. When two things must agree (a mesh and a shader, the
    editor and Play), compare their numbers. A fix aimed at an unmeasured cause is a guess: say so.
 8. **Leave the user's Play as you found it.** Debug views, tints and TEMP blocks are announced before the edit and
-   removed before the turn ends.
+   removed before the turn ends, and the listener is stopped too: one left running still served a lab script to
+   whatever fetched it after its TEMP line was gone. `stop()` / `play()` do not reboot the document while the user
+   has Play open; an edit reboots it only while the Play view renders.
+9. **Several writers on one live document** (parallel sessions or agents; eight at once worked on a 200 to 400k
+   character document with no lost edit):
+   - Rebase on the live text right before each send: fetch it, find the local copy that equals it (size, then
+     `cmp`), rebuild the edit set on it. Send exact-anchor edits only; a diff "insert" hunk with an empty old string
+     corrupted a local copy.
+   - Message the other writers before a send: it restarts Play and breaks their lab run (an autopilot, a frame-time
+     pair). Agree who drives a test hook first.
+   - Each writer has its own listener port and TEMP line, and removes both itself; leave another writer's alone.
+   - Compare frame times only within one boot of one document: another writer's send between two boots confounded a
+     pair.
