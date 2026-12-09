@@ -27,7 +27,9 @@ look itself is still judged in the live preview.
 
 The repo also ships [scene-director](skills/scene-director/README.md), the method that runs a whole demo: a brief
 before any geometry, the right skill for each need, a build in layers checked in the live preview, a quality bar,
-and a judge loop against a target image.
+and a judge loop against a target image. And [car-controller](skills/car-controller/README.md) makes any car model
+drivable with the keyboard: racing-game handling, a chase camera that comes in under braking and falls back with
+speed, brake lights, tyre smoke, sparks, exhaust flames and a synthesised engine sound.
 
 <table>
 <tr>
