@@ -43,9 +43,12 @@ add the stretch to that material's `positionNode` through `placed()`, and keep t
 
 1. **Screen planes are never culled**: a big plane at the origin, moved onto the screen in the vertex stage; it can
    lay a translucent layer but cannot read the frame. Measured: `viewportSharedTexture` in a custom material stops
-   the renderer at once (`currentPass.end is not a function`, frozen canvas), and custom blend factors
-   (`CustomBlending`, such as a DstColor multiply) are ignored: the quad's colour is written opaque. Use normal alpha
-   blending.
+   the renderer at once (`currentPass.end is not a function`, frozen canvas). A DstColor multiply on a screen plane
+   was written opaque. The bridge's `three` has `AdditiveBlending` but not `CustomBlending`, the equations or the
+   factors, so give three's numbers (`CustomBlending ?? 5`, `AddEquation ?? 100`, `OneFactor ?? 201`,
+   `OneMinusSrcAlphaFactor ?? 205`, `ZeroFactor ?? 200`): a premultiplied blend (One, OneMinusSrcAlpha) built that way
+   works on a ground layer. Whether the opaque multiply had the same cause is not measured: prefer normal alpha
+   blending on screen planes.
 2. **Temporal AA eats fine patterns**: anything finer than ~2 px or changing every frame averages away. Size grain
    and dithers for it, and judge them at 1:1 on a capture taken after a few seconds of real time. Measured: a 1 px
    stripe pattern keeps about 13 % of its contrast, an 8 px one all of it; a grain hashed per device pixel added
@@ -66,7 +69,19 @@ add the stretch to that material's `positionNode` through `placed()`, and keep t
    a racer); lines, shake and parallax sell the speed instead. The camera's fov cannot be set
    through the bridge, so speed reads through position only. Tested on a ~10 m hero: rest 21 m behind and 3.6 m up,
    full speed 24 m behind and 3.4 m up, 2 m to the side for a three-quarter read. Judge it from the chase camera at
-   cruise and at full speed, not from a side view.
+   cruise and at full speed, not from a side view. A camera that follows a driven car must still READ the speed:
+   the pull-back on (speed / top speed)^0.5 instead of linear (linear gave 10 to 15 % of it at road speeds, unseen),
+   and a kick of about 1 m per g that brings it in under braking (0.25 m per g moved it 0.3 m in a hard stop, which
+   nobody saw). Measured on an 8.2 m chase: +1.3 m at 60 km/h, +1.9 m at 120, 1.6 m in from cruise to mid-braking.
+9. **A glow round a light is radial, never a distance to a box.** A box-distance halo cut by a rectangular card read
+   as "too square". What was approved, on a card a little larger than the glow: `r` = distance from the light's
+   centre / radius, intensity `exp(-9r) * core + exp(-3r) * skirt`, times `1 - smoothstep(0.7, 1, r)` so it is zero
+   before the card's edge, colour `mix(halo, core colour, exp(-7r))` (white-hot to the light's hue), additive, no
+   depth write, double sided. Let one mesh draw the light and its glow: a pane and a separate glow card in no fixed
+   draw order left a dark pane inside a bright halo. The same formula served windows, fence lights and spotlights.
+10. **A light in the fog fades by opacity with the fog that hides its wall**: measure where the wall is gone and fade
+   to zero there. Mixing an unlit colour toward the fog colour left dark squares on the sky: tone mapping makes the
+   two colours disagree.
 
 ## Verify
 

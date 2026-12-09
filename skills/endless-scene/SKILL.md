@@ -1,6 +1,6 @@
 ---
 name: endless-scene
-description: Endless cinematic travel scenes in Spline 3D through the Spline MCP, built from code and sprites - an infinite road under a procedural car, an endless ride along a path through hills, a chase camera on a rider, with layered parallax, a painted horizon card, 2.5D cut-out sprites and speed effects (speed lines, streaks, camera push, grain). Use whenever the user wants an infinite or looping road, highway, path or track, a treadmill world, a driving, riding, running or flying shot that never ends, a "feeling of speed", a vehicle or character showcase in motion, a horse or a team that walks, trots or gallops with the ride, or reports the typical defects - a seam or pop when a section recycles, the world's edge or a card's edge showing, a backdrop that slides or looks stuck on, everything moving at the same speed, a flat sprite, scenery that does not scroll, ghosting when things move.
+description: Endless cinematic travel scenes in Spline 3D through the Spline MCP, built from code and sprites - an infinite road under a procedural car, an endless ride along a path through hills, a chase camera on a rider, with layered parallax, a painted horizon card, 2.5D cut-out sprites and speed effects (speed lines, streaks, camera push, grain). Use whenever the user wants an infinite or looping road, highway, path or track, a treadmill world, a driving, riding, running or flying shot that never ends, a "feeling of speed", a vehicle or character showcase in motion, a horse or a team that walks, trots or gallops with the ride, or reports the typical defects - a seam or pop when a section recycles, the world's edge or a card's edge showing, a backdrop that slides or looks stuck on, everything moving at the same speed, a flat sprite, scenery that does not scroll, ghosting when things move, a scene that runs hot or makes the fans spin in Play.
 ---
 
 # Endless cinematic scenes in Spline
@@ -74,6 +74,10 @@ a rigged model, code; prompts; Spline's generators), [references/layers.md](refe
    soon as anything moves.
 8. **When the camera's range grows** (orbit, cuts, side shots), re-check every card's coverage:
    `yaw + half horizontal fov < atan(half width / distance)`.
+
+9. **A hot scene costs per object, not per triangle** (about 30 µs of main thread per mesh per frame): merge a
+   many-mesh hero and each pool per material asset, behind a revertible setting, after measuring which layer costs
+   ([references/performance.md](references/performance.md)). Cutting polygons saves nothing measurable.
 
 ## Verify in Play
 
