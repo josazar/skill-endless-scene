@@ -15,7 +15,7 @@ every number and writes the `run_code` recipes and one scene document driven by 
 offline" means every recipe and the document run against stand-ins of the editor before anything is sent; the
 look itself is still judged in the live preview.
 
-| Sub-skill | Builds | State |
+| Skill or sub-skill | Builds | State |
 |---|---|---|
 | [road](skills/endless-scene/subskills/road/SUBSKILL.md) | an endless street or highway under a parked car, straight or with S-bends, with a vehicle anchor | verified in Play |
 | [vehicle](skills/endless-scene/subskills/vehicle/SUBSKILL.md) | a procedural car from a reference sheet, with brushed-metal, glass and LED shaders, or a carriage, cart or wagon built part by part, on the road | car verified; carriage verified on the road in Play; car on the road: early |
@@ -24,12 +24,11 @@ look itself is still judged in the live preview.
 | [horizon](skills/endless-scene/subskills/horizon/SUBSKILL.md) | skylines, ranges and skies as textured cards that turn with the road | method verified; scripts checked offline |
 | [sprites](skills/endless-scene/subskills/sprites/SUBSKILL.md) | 2.5D cut-out characters, trees and props from generated images, keyed and laid out by script | method verified; scripts checked offline |
 | [speed-fx](skills/endless-scene/subskills/speed-fx/SUBSKILL.md) | speed lines, camera push, rush pose and cuts, film grain | method verified; scripts checked offline |
+| [car-controller](skills/car-controller/README.md) (skill) | any car model drivable with the keyboard: racing-game handling, a chase camera that comes in under braking and falls back with speed, brake lights, tyre smoke, sparks, exhaust flames, a synthesised engine sound | verified in Play on a 550-mesh GT; offline check with 31 deliberate bugs, all caught |
+| [procedural-props](skills/procedural-props/README.md) (skill) | street lamps, utility poles, fences, benches, signs, sheds, modelled from a reference picture as editable parts, then lined along a road | lamp pole and fence verified in Play; shed and bench checked offline |
+| [scene-director](skills/scene-director/README.md) (skill) | the method that runs a whole demo: a brief before any geometry, the right skill for each need, a build in layers, a quality bar, a judge loop against a target image | used on a racer demo and a night-road car demo |
 
-The repo also ships [scene-director](skills/scene-director/README.md), the method that runs a whole demo: a brief
-before any geometry, the right skill for each need, a build in layers checked in the live preview, a quality bar,
-and a judge loop against a target image. And [car-controller](skills/car-controller/README.md) makes any car model
-drivable with the keyboard: racing-game handling, a chase camera that comes in under braking and falls back with
-speed, brake lights, tyre smoke, sparks, exhaust flames and a synthesised engine sound.
+The last three rows are skills of their own, installed by name; the others are the sub-skills of `endless-scene`.
 
 <table>
 <tr>
