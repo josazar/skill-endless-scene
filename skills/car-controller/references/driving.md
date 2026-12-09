@@ -91,7 +91,8 @@ at 80 km/h that turns the car 20 degrees and keeps 77 % of its speed, no yaw dri
   ±1.2 g, followed at `kickRate` per second so it reads as a dolly, not a jolt), leans `tiltDegPerG` into a corner,
   trembles by `shake` m at top speed (with the square of the speed), and drifts by `breathe` [metres, seconds] along
   the view distance at rest and at cruise. Measured on the same GT: the old 0.25 m per g came in 0.29 m in a 1.2 g
-  stop, which nobody saw; 1 m per g comes in 1.18 m, and 1.64 m from a cruise at 120 km/h to mid-braking.
+  stop, which nobody saw; 1 m per g comes in 1.18 m, and 1.64 m from a cruise at 120 km/h to mid-braking (0.81 m before); a
+  launch to 100 km/h sends it back 0.84 m (0.21 m before).
   `window.CAR.camera()` reads `{ far, kick, pull }` back in metres for a lab run.
 - Its velocity comes from the model, never from the jump between two positions: a restart put the camera 87 degrees
   off the car for a frame. After a restart it is behind the car at once.
