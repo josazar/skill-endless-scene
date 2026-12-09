@@ -5,7 +5,7 @@
 - Gemini CLI: `gemini skills install https://github.com/josazar/skill-endless-scene.git --path skills/endless-scene`
 - Codex, or by hand: copy `skills/endless-scene` into `~/.codex/skills/` (or `~/.claude/skills/`, `~/.gemini/skills/`)
 
-The repo also holds `scene-director`, `car-controller` and `procedural-props`: use their name in place of `endless-scene` in the
+The repo also holds `scene-director`, `car-controller`, `procedural-props` and `meadow`: use their name in place of `endless-scene` in the
 commands above (or copy their folder).
 
 Then connect the Spline MCP and open a Spline 3D file.
