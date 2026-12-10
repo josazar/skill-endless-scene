@@ -19,6 +19,7 @@ look itself is still judged in the live preview.
 
 | Skill or sub-skill | Builds | State |
 |---|---|---|
+| [scene-director](skills/scene-director/README.md) (skill) | the method that runs a whole demo: a brief before any geometry, the right skill for each need, a build in layers, a quality bar, a judge loop against a target image | used on a racer demo and a night-road car demo |
 | [road](skills/endless-scene/subskills/road/SUBSKILL.md) | an endless street or highway under a parked car, straight or with S-bends, with a vehicle anchor | verified in Play |
 | [vehicle](skills/endless-scene/subskills/vehicle/SUBSKILL.md) | a procedural car from a reference sheet, with brushed-metal, glass and LED shaders, or a carriage, cart or wagon built part by part, on the road | car verified; carriage verified on the road in Play; car on the road: early |
 | [animal](skills/endless-scene/subskills/animal/SUBSKILL.md) | a horse or any four-legged GLB rigged in Blender, walking, trotting and galloping at the ride's speed, hooves locked on the ground | rig and gait verified in Play; on the treadmill: early |
@@ -29,9 +30,8 @@ look itself is still judged in the live preview.
 | [car-controller](skills/car-controller/README.md) (skill) | any car model drivable with the keyboard: racing-game handling, a chase camera that comes in under braking and falls back with speed, brake lights, tyre smoke, sparks, exhaust flames, a synthesised engine sound | verified in Play on a 550-mesh GT; offline check with 31 deliberate bugs, all caught |
 | [procedural-props](skills/procedural-props/README.md) (skill) | street lamps, utility poles, fences, benches, signs, sheds, modelled from a reference picture as editable parts, then lined along a road | lamp pole and fence verified in Play; shed and bench checked offline |
 | [meadow](skills/meadow/README.md) (skill) | procedural grass and wild flowers on rolling hills or along a road, in level-of-detail rings out to the fog, lit by the scene's own lights (the sun, or street lamps at night) | verified in Play on an open meadow; its lighting method verified on a night road verge; offline check on every send |
-| [scene-director](skills/scene-director/README.md) (skill) | the method that runs a whole demo: a brief before any geometry, the right skill for each need, a build in layers, a quality bar, a judge loop against a target image | used on a racer demo and a night-road car demo |
 
-The last four rows are skills of their own, installed by name; the others are the sub-skills of `endless-scene`.
+The first row and the last three are skills of their own, installed by name; the others are the sub-skills of `endless-scene`.
 
 <table>
 <tr>
