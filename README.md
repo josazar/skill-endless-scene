@@ -30,8 +30,9 @@ look itself is still judged in the live preview.
 | [car-controller](skills/car-controller/README.md) | any car model drivable with the keyboard: racing-game handling, a chase camera that comes in under braking and falls back with speed, brake lights, tyre smoke, sparks, exhaust flames, a synthesised engine sound | verified in Play on a 550-mesh GT; offline check with 31 deliberate bugs, all caught |
 | [procedural-props](skills/procedural-props/README.md) | street lamps, utility poles, fences, benches, signs, sheds, modelled from a reference picture as editable parts, then lined along a road | lamp pole and fence verified in Play; shed and bench checked offline |
 | [meadow](skills/meadow/README.md) | procedural grass and wild flowers on rolling hills or along a road, in level-of-detail rings out to the fog, lit by the scene's own lights (the sun, or street lamps at night) | verified in Play on an open meadow; its lighting method verified on a night road verge; offline check on every send |
+| [wet-asphalt-rain](skills/wet-asphalt-rain/README.md) | a wet asphalt road in heavy rain: puddles that mirror the sky, the city lights and your subject (a few sharp, most rough and blurred), rain streaks, ground splashes, spray behind the wheels, drops popping off a body | verified in Play once with a test rider; offline check with 7 deliberate bugs, all caught; road-only captures still to come |
 
-The first row and the last three are skills of their own, installed by name; the others are the sub-skills of `endless-scene`.
+The first row and the last four are skills of their own, installed by name; the others are the sub-skills of `endless-scene`.
 
 <table>
 <tr>

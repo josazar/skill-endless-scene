@@ -1,0 +1,20 @@
+{
+  "$comment": "A rider on a board in the inner right lane, teal dusk, heavy rain. Every key overrides a default in blocks/*.js.",
+  "core": { "speed": 7, "names": { "camera": "Rain Camera", "subject": "Subject" } },
+  "road": {
+    "camera": { "eye": [-4.3, 1.05, 2.4], "low": { "start": 0.6 } }
+  },
+  "subject": {
+    "capsules": [
+      { "name": "deck", "a": [-0.42, 0.11, 0], "b": [0.42, 0.11, 0], "r": 0.1, "colour": "#2d6874", "cast": true, "splash": 0.6 },
+      { "name": "legL", "a": [-0.16, 0.16, 0], "b": [-0.08, 0.86, 0], "r": 0.075, "colour": "#2a2724", "splash": 0.5 },
+      { "name": "legR", "a": [0.2, 0.16, 0], "b": [0.08, 0.86, 0], "r": 0.075, "colour": "#2a2724", "splash": 0.5 },
+      { "name": "torso", "a": [0, 0.86, 0], "b": [0.03, 1.38, 0], "r": 0.17, "colour": "#b84e14", "splash": 1.4 },
+      { "name": "head", "a": [0.03, 1.52, 0], "b": [0.03, 1.58, 0], "r": 0.12, "colour": "#2a2c2e", "splash": 0.4 },
+      { "name": "armL", "a": [-0.04, 1.32, -0.18], "b": [-0.3, 0.98, -0.34], "r": 0.06, "colour": "#b84e14", "splash": 0.5 },
+      { "name": "armR", "a": [0.06, 1.32, 0.18], "b": [0.36, 1.02, 0.3], "r": 0.06, "colour": "#b84e14", "splash": 0.5 }
+    ],
+    "wheels": [[-0.3, -0.09], [-0.3, 0.09], [0.3, -0.09], [0.3, 0.09]],
+    "weave": [0.5, 5], "lean": 6, "bob": [0.012, 2]
+  }
+}

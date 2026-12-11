@@ -1,0 +1,6 @@
+{
+  "$comment": "No subject: the wet road and the rain only, a still camera low over the road looking down it.",
+  "core": { "speed": 7 },
+  "road": { "camera": { "orbit": false, "eye": [-2, 0.9, 1.4], "aim": [40, 0.2, -1.5] } },
+  "subject": false
+}
