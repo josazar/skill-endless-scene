@@ -1,6 +1,6 @@
 ---
 name: endless-scene
-description: Endless cinematic travel scenes in Spline 3D through the Spline MCP, built from code and sprites - an infinite road under a procedural car, an endless ride along a path through hills, a chase camera on a rider, with layered parallax, a painted horizon card, 2.5D cut-out sprites and speed effects (speed lines, streaks, camera push, grain). Use whenever the user wants an infinite or looping road, highway, path or track, a treadmill world, a driving, riding, running or flying shot that never ends, a "feeling of speed", a vehicle or character showcase in motion, a horse or a team that walks, trots or gallops with the ride, or reports the typical defects - a seam or pop when a section recycles, the world's edge or a card's edge showing, a backdrop that slides or looks stuck on, everything moving at the same speed, a flat sprite, scenery that does not scroll, ghosting when things move, a scene that runs hot or makes the fans spin in Play.
+description: Endless cinematic travel scenes in Spline 3D through the Spline MCP, built from code and sprites - an infinite road under a procedural car, an endless ride along a path through hills, a chase camera on a rider, with layered parallax, a painted horizon card, 2.5D cut-out sprites and speed effects (speed lines, streaks, camera push, grain). Use whenever the user wants an infinite or looping road, highway, path or track, a treadmill world, a driving, riding, running or flying shot that never ends, a "feeling of speed", a vehicle or character showcase in motion, a horse or a team that walks, trots or gallops with the ride, traffic on the road or on an overpass, a rider who steers round obstacles, an orbit or chase camera that follows a rider, an endless descent, laps that should never look the same, or reports the typical defects - a seam or pop when a section recycles, a set piece that ends in mid-air or reads pasted on, a flat pale band at the horizon, vehicles whose lamps drift off their bodies, the camera passing through pillars or starting too far, a rider dodging things nobody can see, the world's edge or a card's edge showing, a backdrop that slides or looks stuck on, everything moving at the same speed, a flat sprite, scenery that does not scroll, ghosting when things move, a scene that runs hot, gets slower the longer it runs, or makes the fans spin in Play.
 ---
 
 # Endless cinematic scenes in Spline
@@ -31,7 +31,11 @@ Read only the ones the scene needs. Each one is a `SUBSKILL.md` in `subskills/<n
 Shared depth: [references/hero.md](references/hero.md) (where the hero comes from: sprites, generated images or 3D,
 a rigged model, code; prompts; Spline's generators), [references/layers.md](references/layers.md) (planning the three speeds),
 [references/images.md](references/images.md) (getting images into Spline), [references/traps.md](references/traps.md)
-(DSL and bridge traps met while building these scenes).
+(DSL and bridge traps met while building these scenes). For a scene of many blocks:
+[references/loop.md](references/loop.md) (one period, contracts, big set pieces, a descent),
+[references/traffic.md](references/traffic.md) (fleets in batches, per-lap events),
+[references/camera.md](references/camera.md) (a rider's orbit, carve, collision, speed),
+[references/obstacles.md](references/obstacles.md) (a rider who steers round the world).
 
 ## Build order
 
@@ -77,7 +81,26 @@ a rigged model, code; prompts; Spline's generators), [references/layers.md](refe
 
 9. **A hot scene costs per object, not per triangle** (about 30 µs of main thread per mesh per frame): merge a
    many-mesh hero and each pool per material asset, behind a revertible setting, after measuring which layer costs
-   ([references/performance.md](references/performance.md)). Cutting polygons saves nothing measurable.
+   ([references/performance.md](references/performance.md)). Cutting polygons saves nothing measurable. Compare A and
+   B within one boot, alternating: two boots (or a second instance running) differ by more than most fixes.
+10. **One period and one placement formula for every block** ([references/loop.md](references/loop.md)): every repeat
+   divides the road's wrap, `x_world = x - ((d + phase) mod P)` everywhere, and a block's contract is on `window`
+   before its first `await`. Published later, readers silently used a stale copy; written as `x + offset`, a
+   collision tested piers 200 m away.
+11. **Big set pieces fade toward what is behind them.** Cap their fog under 1 and dissolve their recycle jump; past a
+   start distance take a share of the street's fog toward the backdrop's measured tone; dissolve far parts by
+   distance (paintings never hide geometry); extend a leg at load with a seam check. Fogged to 1 they read as a pale
+   band; unfogged, pasted on.
+12. **Traffic is one batch per fleet**, every part of a vehicle moved by one displacement, and anything hung on a
+   vehicle (light, shadow, spray) uses that vehicle's published frame, with a JS twin for any copy the GPU draws
+   ([references/traffic.md](references/traffic.md)). Traced in road coordinates, lamp light missed its lamps by 3 m
+   in a bend.
+13. **Vary each lap from a plan seeded by the lap index**: events hung on their object's frame, pooled at load, one
+   `on` setting and a forcing hook each, sized by measured levels after an exaggerated test.
+14. **A rider's camera and steering read the world's obstacles** ([references/camera.md](references/camera.md),
+   [references/obstacles.md](references/obstacles.md)): a document-driven orbit with its start distance as a setting,
+   a collision with a floor, `eye()` published after it; boxes generated from the meshes' settings, merged when close,
+   dropped when their card has faded.
 
 ## Verify in Play
 

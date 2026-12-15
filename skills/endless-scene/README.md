@@ -23,6 +23,18 @@ look itself is still judged in the live preview.
 | [sprites](subskills/sprites/SUBSKILL.md) | 2.5D cut-out characters, trees and props from generated images, keyed and laid out by script | method verified; scripts checked offline |
 | [speed-fx](subskills/speed-fx/SUBSKILL.md) | speed lines, camera push, rush pose and cuts, film grain | method verified; scripts checked offline |
 
+For bigger scenes with many parts in one document, the skill also carries what a rainy skate ride through a city
+taught: one loop length that the road, an overpass, the traffic, the weather and the sound all agree on; traffic on
+the road and on an overpass as one batch per fleet, with lamps and reflections that stay on their vehicles; small
+events reseeded on every lap (wipers, brake lights, a flickering lamp, a gust, lightning, steam) so two laps never
+look the same; an endless descent; a chase camera that orbits the rider, leans into the carves, pulls back at speed
+and never passes through a pillar; a rider who steers round the props; and how to find what makes a scene slower the
+longer it runs ([loop](references/loop.md), [traffic](references/traffic.md), [camera](references/camera.md),
+[obstacles](references/obstacles.md), [performance](references/performance.md)).
+
+Keywords: endless road, infinite highway, looping street, treadmill world, chase camera, orbit camera, camera
+collision, traffic, overpass, endless descent, speed lines, film grain, parallax, 3D animation, 3D design.
+
 <table>
 <tr>
 <td width="50%"><img src="examples/gt-reference-sheet.jpg" alt="A turnaround sheet of a brushed-titanium neo-retro grand tourer: side view on top, front and rear three-quarter views below"></td>

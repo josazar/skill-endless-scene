@@ -80,3 +80,43 @@ and missing spans.
   canvases) is normal: the cost is per object, so one mesh with its placement in the vertex stage, written once,
   costs about nothing. Measure it by toggling its visibility in the same boot: two boots differ by more than the
   effect.
+
+## Slower the longer it runs
+
+- **Read every per-frame loop first**: nothing created per frame, every clock wrapped, beacons no-ops. Then a long run
+  (7 to 8 minutes of autopilot, several km) logging objects, JS heap and main-thread time per second. A healthy scene
+  shows a constant object count and a GC sawtooth with no growth.
+- **Check the machine before the scene.** A slowdown blamed on the scene was an orphaned script at 100 % of a core for
+  4 hours, plus other browser tabs at 50 to 85 % CPU. List the processes by CPU (`ps -Ao pcpu,etime,args -r | head`)
+  before any A/B.
+- **A step in main-thread time that then stays flat** (2.0 to 3.3 ms at one moment of a long run) is the machine's
+  clock or thermal state, not a leak; a leak is a ramp.
+
+## A/B inside one boot
+
+- **Compare within one boot, alternating** (off, on, off, on, 3 to 4 s windows). Two boots differ by more than most
+  effects: a second boot ran at 68 to 88 fps and decayed to 36 to 47 while the first held 120, because another
+  instance of the document (the owner's preview) was running. A `stop()` that leaves the beacon running is the sign.
+- **Mesh or arithmetic**: swap a layer's material for a flat colour. If the cost goes with it, it is the shader's
+  arithmetic, not the mesh or its passes; then switch the shader's terms off one at a time. On a road shader, the
+  flat colour cost the same as the road hidden, and no single term stood out (albedo noises +16 points, reflections
+  and fog +12): a real cut means a visible simplification or a far LOD.
+- **The document cannot lower the frame's cost itself**: overriding `devicePixelRatio` and resizing leaves the canvas
+  at full size, and wrapping `requestAnimationFrame` does not throttle the renderer. The biggest saving is a Play left
+  idle at 120 Hz: stop it after each lab round.
+
+## Per-frame waste to look for
+
+None of these showed at 120 fps on the demo machine; they matter on a slower one. An audit of an eight-block document
+found:
+
+- an array literal per obstacle box per frame (`for (const k of [-1, 0, 1])`): use a counted loop;
+- one result recomputed by each reader (the rider's body anchors three times a frame, the obstacle list twice): cache
+  it per frame or per pose, with a dirty flag;
+- transforms re-sent unchanged (bones that stay at identity, about 22 `updateObject` calls a frame with the same
+  transform): write once, or only on change;
+- a DOM query per frame (`querySelectorAll('canvas')` to read a height): cache it, refresh on resize;
+- shader terms computed then mixed at 0 (a fog at share 0, a feature at weight 0): skip them in JS when the material is
+  built (`D.stones ? noise(...) : T.float(0)`);
+- uniforms written every frame for a disabled effect: guard with its `on` setting;
+- a lab hook's debug branch left in six materials (a `mix` and a `step` per pixel): remove or compile it out.

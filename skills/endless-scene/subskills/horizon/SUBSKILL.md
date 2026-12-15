@@ -42,9 +42,11 @@ only turns with the heading and drifts a bounded amount sideways, so it stays le
 2. **Crop the card to the silhouettes**: no painted asphalt, no bridge ends, no near objects in the image.
 3. **Tile a sky texture, don't stretch it**: use it as detail over a gradient (multiply, mean ~1) so the horizon
    still equals the fog colour.
-4. **Check the colour of image textures in Play**: a texture can be decoded twice and come out darker and more
-   saturated; measure the rendered colour against the image, then correct with the card's `gamma` (0.4545 undoes one
-   decode).
+4. **Check the colour of image textures in Play, both ways**: a texture can be decoded twice and come out darker and
+   more saturated (correct with the card's `gamma`, 0.4545 undoes one decode), or not decoded at all and come out
+   lighter and washed: an image read with `spline.getTexture` in a custom TSL material rendered its sRGB `#3a` as `#83`
+   (its values read as linear, then encoded once more). Measure one sky pixel against its source row on the first round,
+   then decode in the shader (`pow(c, 2.2)`) or undo the extra decode, whichever the numbers show.
 5. **Re-check coverage every time the camera's range grows** (a side shot needs the half fov plus its yaw): raise
    `maxYaw` and re-plan.
 6. **With the road sub-skill**, its document already turns the `Horizon Gardens` group with the track: compose with

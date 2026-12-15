@@ -2,9 +2,10 @@
 # Sub-skill: speed-fx (the cinematic feeling of speed)
 
 **Use for**: "more speed", "make it feel fast", a cinematic or racing-game feel, motion blur, speed lines, a camera
-that breathes, cuts between shots, film grain. **Status**: the method comes from two verified demos (an eased camera
-push on a boulevard; speed lines, streaks, cuts and grain on a ride); the scripts below pass their offline checks and
-have not yet been run in Play.
+that breathes, cuts between shots, film grain. **Status**: the method comes from three verified demos (an eased camera
+push on a boulevard; speed lines, streaks, cuts and grain on a ride; side speed lines, grain, a pull-back and a crouch
+shake on a skater, measured in Play and approved by its owner); the scripts below pass their offline checks and have
+not yet been run in Play. A rider's orbit camera, its collision and its pull-back: [camera](../../references/camera.md).
 
 Speed is read from the near layer first. Before any effect, check that the near rhythm exists (dashes, posts,
 shadows, tufts at the verge: rule 5 of the main skill). Effects amplify it; they do not replace it.
@@ -48,7 +49,10 @@ add the stretch to that material's `positionNode` through `placed()`, and keep t
    factors, so give three's numbers (`CustomBlending ?? 5`, `AddEquation ?? 100`, `OneFactor ?? 201`,
    `OneMinusSrcAlphaFactor ?? 205`, `ZeroFactor ?? 200`): a premultiplied blend (One, OneMinusSrcAlpha) built that way
    works on a ground layer. Whether the opaque multiply had the same cause is not measured: prefer normal alpha
-   blending on screen planes.
+   blending on screen planes. `viewportTexture` in a grain quad gave a black frame in Play: same rule. **Put a
+   screen quad far down the view, not near the lens**: a quad at NDC depth 0.5 wrote depth despite `depthWrite: false`,
+   and once an orbit or a restart changed the transparent sort order, every rain streak behind it vanished. Place it
+   at a distance computed from the projection (beyond the last transparent layer), depth test off.
 2. **Temporal AA eats fine patterns**: anything finer than ~2 px or changing every frame averages away. Size grain
    and dithers for it, and judge them at 1:1 on a capture taken after a few seconds of real time. Measured: a 1 px
    stripe pattern keeps about 13 % of its contrast, an 8 px one all of it; a grain hashed per device pixel added
@@ -73,6 +77,8 @@ add the stretch to that material's `positionNode` through `placed()`, and keep t
    the pull-back on (speed / top speed)^0.5 instead of linear (linear gave 10 to 15 % of it at road speeds, unseen),
    and a kick of about 1 m per g that brings it in under braking (0.25 m per g moved it 0.3 m in a hard stop, which
    nobody saw). Measured on an 8.2 m chase: +1.3 m at 60 km/h, +1.9 m at 120, 1.6 m in from cruise to mid-braking.
+   On a rider: +1.3 m over the speed range of a tuck, added before any collision test, the eye kept at its height,
+   and a drop at speed that never goes under the camera's low limit ([camera](../../references/camera.md)).
 9. **A glow round a light is radial, never a distance to a box.** A box-distance halo cut by a rectangular card read
    as "too square". What was approved, on a card a little larger than the glow: `r` = distance from the light's
    centre / radius, intensity `exp(-9r) * core + exp(-3r) * skirt`, times `1 - smoothstep(0.7, 1, r)` so it is zero
@@ -82,6 +88,17 @@ add the stretch to that material's `positionNode` through `placed()`, and keep t
 10. **A light in the fog fades by opacity with the fog that hides its wall**: measure where the wall is gone and fade
    to zero there. Mixing an unlit colour toward the fog colour left dark squares on the sky: tone mapping makes the
    two colours disagree.
+11. **Effects need a speed source, and a table to prove it.** Asked for speed lines and a shake on a skater, the first
+   finding was that crouching did not change the speed at all. Make the hero's state drive the speed (a held crouch is a
+   tuck that eases the speed to a higher target), drive every effect's level from that speed (lines from 0 at cruise to 1
+   at the tuck speed), and log a table in Play: speed, camera back, shake, lines level, eye height, at cruise, 1, 2.3,
+   3.6 and 4 s into the tuck, and after release. It showed every effect rising and falling together.
+12. **Tune screen effects by measured levels, with a live gain hook** (`FX_GAIN({ lines: 1.6 })`, no restart): lines at
+   alpha 0.16 were lost among rain streaks (x 1.6 subtle, x 2.4 clear: 0.28 kept); a grain with a lightening share
+   lifted the tones under 20/255 by +3.6 (temporal AA keeps about a sixth of it), so grain darkens only (`light 0`) and
+   changes the darks by -0.1 against the frame-to-frame floor. Side bands only (`|NDC x|` 0.56 to 0.97), dashes advancing
+   with the distance travelled, each strand on its own fade cycle with no per-frame hash. Wrap their phase only while
+   their level is near 0, or they jump.
 
 ## Verify
 
