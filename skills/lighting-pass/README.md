@@ -15,7 +15,7 @@ scene stays fast. The result is an editable Spline file you can open, tweak by h
 Copy the `lighting-pass` folder into your agent's skills folder (Claude Code: `~/.claude/skills/`, Codex:
 `~/.codex/skills/`, Gemini CLI: `~/.gemini/skills/`).
 
-<!-- TODO: one-line install once the hosting is decided -->
+One-line installs for each agent are in the repository's [INSTALL.md](../../INSTALL.md).
 
 Then connect the Spline MCP to your agent, open a built 3D scene in Spline, and ask:
 

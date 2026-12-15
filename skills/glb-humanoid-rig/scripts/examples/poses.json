@@ -1,0 +1,10 @@
+{
+ "rest": {},
+ "push": {"Spine": [18, 0, 0], "Spine1": [6, 0, 0], "LeftUpLeg": [-30, 0, 0], "LeftLeg": [50, 0, 0], "LeftFoot": [-20, 0, 0],
+          "RightUpLeg": [30, 0, 0], "RightLeg": [25, 0, 0], "RightFoot": [15, 0, 0], "LeftArm": [-25, 0, 0], "RightArm": [30, 0, 0], "LeftForeArm": [-20, 0, 0]},
+ "crouch": {"Spine": [25, 0, 0], "Spine1": [12, 0, 0], "Neck": [-25, 0, 0], "LeftUpLeg": [-85, 0, 0], "LeftLeg": [105, 0, 0], "LeftFoot": [-20, 0, 0],
+            "RightUpLeg": [-85, 0, 0], "RightLeg": [105, 0, 0], "RightFoot": [-20, 0, 0], "LeftArm": [-45, 0, 0], "RightArm": [-45, 0, 0], "LeftForeArm": [-30, 0, 0], "RightForeArm": [-30, 0, 0]},
+ "carve": {"Hips": [0, 0, -15], "Spine": [15, -12, 0], "LeftUpLeg": [-40, 0, 0], "LeftLeg": [60, 0, 0], "LeftFoot": [-20, 0, 0],
+           "RightUpLeg": [-40, 0, 0], "RightLeg": [60, 0, 0], "RightFoot": [-20, 0, 0], "LeftArm": [0, -35, 0], "RightArm": [0, 35, 0]},
+ "arms_up": {"LeftArm": [0, -55, 0], "RightArm": [0, 55, 0], "LeftForeArm": [0, -20, 0], "RightForeArm": [0, 20, 0], "Head": [0, 0, 50]}
+}

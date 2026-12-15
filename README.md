@@ -32,8 +32,9 @@ look itself is still judged in the live preview.
 | [meadow](skills/meadow/README.md) | procedural grass and wild flowers on rolling hills or along a road, in level-of-detail rings out to the fog, lit by the scene's own lights (the sun, or street lamps at night) | verified in Play on an open meadow; its lighting method verified on a night road verge; offline check on every send |
 | [wet-asphalt-rain](skills/wet-asphalt-rain/README.md) | a wet asphalt road in heavy rain: puddles that mirror the sky, the city lights and your subject (a few sharp, most rough and blurred), rain streaks, ground splashes, spray behind the wheels, drops popping off a body; puddles that hold under a bridge or a lamp, water pouring off a structure, a mist trail in a carve, gusts and lightning | verified in Play once with a test rider; the rules from a rainy skate demo verified there; offline check with 9 deliberate bugs, all caught; road-only captures still to come |
 | [lighting-pass](skills/lighting-pass/README.md) | the lighting pass once a scene is built: one key direction, a few real lights that roam to the lamp that lights your subject best, pools, beams, glows and lit fog drawn in shaders, reflections on floors and wet clothes, shadows, exposure and bloom, each change measured in the live preview | new: rules from a rainy skate demo verified there; roaming-lights script checked offline with 8 deliberate bugs, all caught; not yet run in a fresh file |
+| [glb-humanoid-rig](skills/glb-humanoid-rig/README.md) | a generated humanoid GLB turned into a rigged, weighted character in headless Blender: a pose bench that measures mesh stretch, foot IK that plants feet on the ground or on a board, keypose timings from a generated video, then dropped into the scene and posed live | verified in Play on a skater riding a longboard; scripts compiled, not mutation-tested |
 
-The first row and the last five are skills of their own, installed by name; the others are the sub-skills of `endless-scene`.
+The first row and the last six are skills of their own, installed by name; the others are the sub-skills of `endless-scene`.
 
 <table>
 <tr>

@@ -13,7 +13,7 @@ off a rider. The result is an editable Spline file you can open, tweak by hand a
 Copy the `wet-asphalt-rain` folder into your agent's skills folder (Claude Code: `~/.claude/skills/`, Codex:
 `~/.codex/skills/`, Gemini CLI: `~/.gemini/skills/`).
 
-<!-- TODO: one-line install once the hosting is decided -->
+One-line installs for each agent are in the repository's [INSTALL.md](../../INSTALL.md).
 
 Then connect the Spline MCP to your agent, open a 3D file in Spline, and ask:
 
