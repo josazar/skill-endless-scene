@@ -83,6 +83,8 @@ if (flag === '--mutate') {   // each deliberate bug must be caught; a check that
     mut('fog past the quad', { road: { sky: Object.assign({}, (cfg0.road || {}).sky, { fogFar: 400 }) } }),
     mut('rain count out of range', { rain: { streaks: [{ count: -1 }] } }),
     mut('rain over budget', { rain: { amount: 1, streaks: [{ count: 20000 }] } }),
+    mut('glint cutoff above its input max (dead glints)', { road: { wet: Object.assign({}, (cfg0.road || {}).wet, { glintLo: 1.15 }) } }),
+    mut('wheel spray mesh over the 60 000-vertex limit', { rain: { wheels: { drops: [4000, 4000] } } }),
   ];
   for (const [name, c] of cases) { const f = checkAll(script, c); if (!f.length) fails.push('mutation not caught: ' + name); else console.log('caught: ' + name + ' -> ' + f[0].slice(0, 110)); }
   // a node used as a number inside a material must be caught by the stub

@@ -1,6 +1,6 @@
 ---
 name: wet-asphalt-rain
-description: A wet, rainy asphalt road in a Spline 3D scene driven through the Spline MCP - an endless or still road whose one shader draws asphalt, paint, cracks, puddles that mirror the sky, the city lights and a subject, sharp mirrors in some puddles and rough, blurred water everywhere else, rain rings and runoff, and the rain itself (streaks, ground splashes, spray behind wheels, drops popping off a body), all in one HTML-content document. Use whenever the user wants a wet road, rain, a rainy street or highway, puddles, reflections on asphalt, a road at dusk or night after rain, a car, bike, skater or character on a wet road, splashes, wheel spray, or reports the typical defects - a road that reads white or plastic, puddles that look like blobs or have a bright rim, reflections everywhere like a mirror, rain that fans out like hyperspace or vanishes when thin, splash crowns that look like faces, a hard line at the horizon, a seam on the road every few kilometres, the scene running hot.
+description: A wet, rainy asphalt road in a Spline 3D scene driven through the Spline MCP - an endless or still road whose one shader draws asphalt, paint, cracks, puddles that mirror the sky, the city lights and a subject, sharp mirrors in some puddles and rough, blurred water everywhere else, rain rings and runoff, and the rain itself (streaks, ground splashes, spray behind wheels, drops popping off a body), all in one HTML-content document. Use whenever the user wants a wet road, rain, a rainy street or highway, puddles, reflections on asphalt, a road at dusk or night after rain, a car, bike, skater or character on a wet road, splashes, wheel spray, a road under a bridge or deck, water pouring or dripping off a structure, a mist trail in a carve, gusts, lightning in the puddles, or reports the typical defects - a road that reads white or plastic, puddles that look like blobs or have a bright rim, puddles that vanish near the subject, under a bridge or under a lamp, reflections everywhere like a mirror, reflections sliding off their lamps in a bend, rain that fans out like hyperspace or vanishes when thin, rain falling under a bridge, wheel spray out of sync or bouncing in turns, spray or steam that does not show, splash crowns that look like faces, a hard line at the horizon, a seam on the road every few kilometres, the scene running hot.
 ---
 
 # Wet asphalt in the rain
@@ -65,6 +65,20 @@ prefix them, e.g. `3d_run_code`). Load the MCP's guides once before the first `r
   out from the vanishing point ("hyperspace"): a wind with a +x part cancels some of it. No streak under ~1.2 px
   (temporal AA erases it): the width is clamped and the alpha cut by the same ratio.
 - **Splashes are flecks on parabolas plus a faint ring**, never a crown of arcs and walls (it read as faces).
+- **A puddle is visible only by contrast with the asphalt round it.** Every term applied after the film / water mix
+  (a dry band under a deck, a lamp's light pool, a mirrored underside) must spare the water (`term * (1 - water)`)
+  and use measured colours, or the puddles vanish in that zone. Measure puddle-minus-asphalt per zone before fixing.
+- **A structure over the road publishes one footprint**; the dry band, the rain cover (streaks at the underside,
+  splashes at the ground, spray and body drops gated) and its runoff all read it. See
+  [references/cover-and-runoff.md](references/cover-and-runoff.md).
+- **In a bend, reflect in world space**, in each object's own frame: road coordinates put mirrored lamps metres off.
+- **Spray follows the solved wheel contacts every frame.** A polled position jumped 20-30 cm in turns (exact when
+  riding straight, which hides it).
+- **A plume reads by contrast with what is behind it**: change its tone before its opacity (5x opacity: +2 levels).
+- **A threshold must sit below the most its input can reach**, or the effect never fires (`roadCheck` guards the
+  glints). One CustomMesh stays under 60 000 vertices (`rainCheck` guards the rain).
+- **Positions that must match an asset** (mirrored lamps, outlets, spray anchors) have an offline test against the
+  asset, mutation-tested once.
 - **Counts are geometry.** `rain.amount` (0..1) scales them; a new count needs a Play restart. Keep streaks +
   splashes under ~12 000 quads (`check.mjs` enforces it).
 - **Shadows are drawn in the road shader.** No engine shadow reaches an unlit custom material, and the sun's shadow
@@ -77,9 +91,14 @@ prefix them, e.g. `3d_run_code`). Load the MCP's guides once before the first `r
 
 ## References
 
-- [references/water-model.md](references/water-model.md): masks, gloss, film vs water, roughness, Fresnel floors, tuning order
-- [references/reflections.md](references/reflections.md): the analytic environment, the subject's capsules, lamps that match real objects
-- [references/rain.md](references/rain.md): the four layers, their budgets and settings
+- [references/water-model.md](references/water-model.md): masks, gloss, film vs water, puddle visibility, roughness, Fresnel floors, tuning order
+- [references/reflections.md](references/reflections.md): the analytic environment, one shared sky, lightning, bends, the subject's capsules, lamps and cars that match real objects
+- [references/rain.md](references/rain.md): the four layers, their budgets, wheel spray, a carve mist trail, traffic spray, gusts, lit rain
 - [references/subject-contract.md](references/subject-contract.md): what a subject publishes for reflections, shadows, spray and drops
-- [references/verify.md](references/verify.md): the Play loop, measuring the horizon, debug views, a lab hook
+- [references/verify.md](references/verify.md): the Play loop, measuring the horizon, vanishing puddles, debug views, a lab hook
+- [references/cover-and-runoff.md](references/cover-and-runoff.md): a deck over the road (dry band, rain cover, lamp pools), water pouring off it, drip sound
+- [references/wet-surfaces.md](references/wet-surfaces.md): wet cars, glass, concrete and metal beside the road
 - [references/performance.md](references/performance.md): what costs what, how it was measured
+
+Lighting itself (real lights and their budget, light pools as lighting, bloom, exposure) is out of scope: this skill
+covers what the water does with the light it gets.

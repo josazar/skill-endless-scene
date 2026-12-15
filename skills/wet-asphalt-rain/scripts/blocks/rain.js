@@ -73,6 +73,11 @@ function rainCheck(S, over) {   // loud at load: every setting present and sane,
   if (!(Array.isArray(Wh.drops) && Array.isArray(Wh.mists) && [...Wh.drops, ...Wh.mists].every((n) => Number.isInteger(n) && n >= 0 && n <= 4000))) bad.push('wheels.drops / mists: [rear, front] counts 0 .. 4000');
   for (const k of ['frontUp', 'mistDrag', 'behind', 'low', 'tread', 'outset', 'shutter', 'maxStreak', 'dropAlpha', 'mistAlpha']) if (!inR(Wh[k], 0, 10)) bad.push('wheels.' + k + ' 0 .. 10');
   if (!c3(Wh.colour) || !c3(Wh.mistColour)) bad.push('wheels colours #rrggbb');
+  // Spline refuses a CustomMesh over 60 000 vertices in Play: a quad is 4 vertices, each mesh has 2 bound quads
+  const overMesh = (name, quads) => { if ((quads + 2) * 4 > 60000) bad.push(name + ': ' + quads + ' quads is over the 60 000-vertex mesh limit (14 998 quads)'); };
+  if (Array.isArray(S.streaks)) S.streaks.forEach((L, i) => overMesh('streaks[' + i + ']', Math.round(L.count * S.amount)));
+  overMesh('splashes', Math.round(P.count * S.amount));
+  if (Array.isArray(Wh.drops) && Array.isArray(Wh.mists)) overMesh('wheel spray', 2 * (Wh.drops[0] + Wh.mists[0] + Wh.drops[1] + Wh.mists[1]));
   const Bd = S.body;
   if (typeof Bd.on !== 'boolean' || typeof Bd.name !== 'string' || !(Number.isInteger(Bd.count) && Bd.count >= 0 && Bd.count <= 8000)) bad.push('body: on, name, count 0 .. 8000');
   if (!Bd.weights || typeof Bd.weights !== 'object' || Object.values(Bd.weights).some((v) => !inR(v, 0, 10))) bad.push('body.weights: { capsule name: 0 .. 10 }');

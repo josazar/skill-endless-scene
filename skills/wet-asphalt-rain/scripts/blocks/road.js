@@ -25,7 +25,7 @@ const ROAD_DEFAULTS = {
     sheen: 0.6, sheenFilm: 0.45, sheenCover: 2.2, sheenFloor: 0.12, sheenEdge: 0.5, sheenFar: 0.7, sheenTex: 0.3, farStreaks: 1,
     waterMax: 9, waterVar: 0.45, waterTint: '#dcdcd6', waterDark: 0.15, darken: 0.85, darkenDamp: 0.65,
     fresnelFloor: 0.12, waterFloor: 0.15, mirrorNear: 0.9, mirrorMid: 0.3, mirrorFrom: 2, mirrorTo: 6,
-    glints: 0.8, glintLo: 1.15, dropsDry: 0.1,
+    glints: 0.1, glintLo: 0.35, dropsDry: 0.1,   // glintLo: share of the aggregate's reach; at or above its max (roadCheck) no glint ever shows
     ripples: 0.3, ringShare: 0.9, rings: [[8, 0, 2.7], [11, 0.37, 3.1], [14, 0.71, 3.6]], ringWidth: 0.04, wind: 0.02, drops: 0.35, dropScale: 24, dropShare: 0.04,
   },
   sky: {
@@ -63,6 +63,8 @@ function roadCheck(R) {
   if (!(R.sky.fogFar < R.extent[1] - 20)) bad.push('road.sky.fogFar must end 20 m before the quad (extent[1]): its edge would show');
   if (!(R.extent[0] < 0 && R.extent[1] > 50 && R.extent[2] > R.halfWidth + R.kerb + R.sidewalk)) bad.push('road.extent: [x0 < 0, x1 > 50, half width past the sidewalk]');
   if (!(R.subject.max >= 1 && R.subject.max <= 16)) bad.push('road.subject.max 1 .. 16');
+  const aggMax = (0.8 + R.detail.aggCoarse) * 0.5 * R.detail.aggregate;   // the most aggV (the glints' input) can reach
+  if (R.wet.glints > 0 && !(R.wet.glintLo < aggMax)) bad.push('road.wet.glintLo ' + R.wet.glintLo + ' is at or above the aggregate max ' + aggMax.toFixed(3) + ': no glint would ever show');
   if (!(R.camera.near > 0 && R.camera.near <= 5)) bad.push('road.camera.near: 0.1 .. 5 scene units, or a low camera loses the near road');
   return bad;
 }

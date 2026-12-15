@@ -25,7 +25,30 @@ period (2890 m). The grade (`core.grade`, an endless descent) pitches the sky bu
 and height, and the same phase (the real objects must read `WET_ROAD.distance()`). A reflection that does not line up
 with its object is worse than none. For one irregular structure (a curved overpass), trace the ray to its underside
 plane and test a distance to its centre line in the shader; read its footprint from the block that builds it, never
-a copy of its numbers.
+a copy of its numbers. Give its underside the colour the real one shows in Play (sample a capture): a too-dark
+mirrored soffit makes the puddles under it vanish ([water-model.md](water-model.md), "What makes a puddle visible").
+
+**One sky for the backdrop and the water.** When the visible sky is a painted sprite or a storm shader, the road's
+mirror samples the same function with the same clock, azimuth and elevation (cloud drift, the bright opening). Two
+copies drift apart, and clouds in the puddles move against the sky. Weather that lives in the sky (a lightning
+flash, a cloud opening) then shows in the water for free.
+
+**Lightning before thunder.** Draw the flash as a diffuse glow inside the clouds in that shared sky function (thick
+cloud glows, thin cloud lets it through as a rim), so every puddle flashes with it (+24 levels on the sky read
+clearly). Schedule the thunder from the same queue as the flash: the sound plays at flash time plus a distance
+delay, never before; a load check refuses a delay under ~0.3 s.
+
+**In a bend, trace in world space.** On a straight road the shader's road coordinates (u = x + distance, z) and the
+world agree. In a curve they do not: reflected lamps traced in the bent coordinates landed 2.4-3 m off their real
+axes. Project one world ray into each reflected object's own frame (its transform, grade included) and test there.
+Offline, shoot ideal reflected rays at the real lamp positions from a few eye positions and stations; a shift of a
+few centimetres in one lamp must fail the test.
+
+**Other objects in the water (parked cars, a lead vehicle).** An oriented footprint box plus a cabin box per object,
+lamps projected at both ends, everything read from the recipe that builds the mesh (centres, half sizes, lamp
+offsets), never typed again. A test compares every lamp centre in the shader with the mesh recipe; a few-cm mutation
+must fail. Fixtures along a structure (lamps under a deck) come from the same centre line the structure is built
+from, checked against sampled mesh positions.
 
 **Measured cost**: switching the decks, towers, cars and windows off one at a time moved GPU use within noise. The
 mirrored world is not where the road's cost is.

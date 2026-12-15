@@ -31,6 +31,29 @@ runs along +x, centre line at z = 0, +z to the right of travel; the shader reads
 - **Fresnel floors**: real Fresnel at 0.5-1 m eye height is ~0.03 under the camera, so the near film is dead.
   `fresnelFloor` (film, scaled by the sheen patches) and `waterFloor` (puddles) are a painterly minimum.
 
+## What makes a puddle visible
+
+A puddle reads only by contrast with the asphalt round it: it mirrors the darks (the city occluder band, decks,
+towers) where the film shows a blurred, brighter sky. Measured: puddles 20-45 levels darker than the film round
+them at 6-20 m read clearly; at +7 they were gone.
+
+- **Every term applied after the film / water mix must spare the water**, or it equalises puddle and asphalt and the
+  puddles vanish in that zone only, which reads as "puddles disappear under the bridge / near the lamp":
+  - a dry band under a deck: `colour = mix(colour, dryColour, dry * (1 - water))`: the film dries, standing water
+    stays. Replacing both erased every puddle under the deck (detail ratio 1.04, i.e. none);
+  - a light pool on the ground: `colour += pool * (1 - water)`: the pool lights the asphalt, the water shows the lamp
+    mirrored instead. Added on top of everything, puddle and lit asphalt measured 64.9 against 62.9;
+  - a mirrored structure: its colour is the one the real structure shows in Play (sample a capture), not a guessed
+    near-black. A mirrored soffit at sRGB (21, 25, 27) against a real one at about (50-85, 60-90, 55-90) left
+    puddles +7 over the asphalt; the sampled tone gave +25 to +30.
+- **Measure it, per zone and per distance** ([verify.md](verify.md)): puddle-minus-film luminance and high-pass detail
+  inside puddles, with the ride frozen and the camera pinned.
+- **Open, near the camera**: from a low camera, puddles within a few metres can turn brighter than the film round
+  them (+10 to +20 at 2-4 m), so the contrast crosses zero at a distance that follows the camera, not the subject.
+  A taller occluder band was tested as the cause and was wrong (it darkens far puddles, the crossing stays). Not
+  confirmed: lower `fresnelFloor` / `sheenFloor` with a higher `waterFloor`, judged on the distance curve. Treat any
+  fix here as a hypothesis until the curve says otherwise.
+
 ## Roughness
 
 `wet.rough`: a slow selector field (`selScale`) keeps `sharpShare` of the deep puddles as sharp mirrors; everywhere
@@ -42,7 +65,19 @@ reflected ray's elevation by `stretch` rad and its side by `spread`, per cell of
   works at both.
 - `contrast` compresses bright reflections where rough (lamps lose their punch); `see` weakens the mirror where rough
   so the asphalt shows through; `subjectSoft` widens the mirrored subject's edge.
+- Deep water is smoother than shallow water: scaling the roughness down with the depth (the mask's distance past
+  `puddleCover`) makes puddle centres mirror sharper than their edges. The block does not do it yet; add it as a
+  factor on `rgh`.
 - Debug: `road.debug: 2` paints rough red, sharp blue.
+
+## Edges and highlights
+
+- **Waterlines are irregular**: `ragged` breaks the line; a thin darker band of silt and a wet edge just outside it
+  (the soaked `halo`) stops a puddle reading as a cut-out decal.
+- **A highlight threshold must sit below the most its input can reach.** The stone glints fire where the aggregate
+  term `aggV` passes `glintLo`; `aggV` peaks at `(0.8 + aggCoarse) x 0.5 x aggregate` (0.68 with the defaults). A
+  cutoff of 1.15 above a measured maximum of 0.48 drew no glint at all, at full shader cost. `roadCheck` refuses it
+  at load; do the same sum for any new threshold before tuning its gain, and draw its mask once.
 
 ## Rain on the road
 
